@@ -66,7 +66,7 @@ JMAP（JSON Meta Application Protocol）常被简单描述为「IMAP 的替代�
 - **第 8 章** — 相关 RFC 简要指南；
 - **第 9 章** — 企业安全能力版图：JMAP 之外的全栈组件（SEG、EDM、邮件列表、DLP、防病毒对接、IRM/RMS）；
 - **第 10 章** — Sieve 邮件过滤语言：RFC 5228、扩展体系、ManageSieve 与 JMAP Sieve；
-- **附录 A / B / C** — 缩略词汇总、参考材料、邮件产品名录。
+- **附录 A / B / C / D** — 缩略词汇总、参考材料、邮件产品名录、Debian 邮件软件包名录。
 
 ## 阅读建议
 
@@ -78,7 +78,8 @@ JMAP（JSON Meta Application Protocol）常被简单描述为「IMAP 的替代�
 - 「某个 RFC 编号是什么意思」→ 第 8 章与附录 B；
 - 「企业还需要哪些安全与合规能力」→ 第 9 章；
 - 「Sieve 规则怎么写、有哪些 RFC」→ 第 10 章；
-- 「某个历史产品属于 MUA 还是 MTA」→ 附录 C。
+- 「某个历史产品属于 MUA 还是 MTA」→ 附录 C；
+- 「Debian 里有哪些邮件包、Exim4 怎么用」→ 附录 D。
 
 如果你想建立完整认知，建议按章节顺序读。邮件协议的历史不是一堆漂泊的名词，它们之间有强烈的因果关系。
 

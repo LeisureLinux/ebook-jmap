@@ -77,6 +77,7 @@ jobs:
             src/98-*.md \
             src/99-references.md \
             src/99z-*.md \
+            src/99zz-*.md \
             -o ../dist/jmap.pdf
 
       - name: Build ePub
@@ -106,6 +107,7 @@ jobs:
             src/98-*.md \
             src/99-references.md \
             src/99z-*.md \
+            src/99zz-*.md \
             -o ../dist/jmap.epub
 
       - name: Strip ePub landmarks nav (post-processing)
@@ -138,6 +140,7 @@ jobs:
             src/98-*.md \
             src/99-references.md \
             src/99z-*.md \
+            src/99zz-*.md \
             -o ../dist/jmap.html
 
       - name: Prepare GitHub Pages site

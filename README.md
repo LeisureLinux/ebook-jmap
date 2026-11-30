@@ -57,6 +57,7 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 第 10 章 | [Sieve 邮件过滤语言](book/src/10-sieve-deep-dive.md) | RFC 5228 基础、扩展体系、ManageSieve、JMAP Sieve（RFC 9661） |
 | 附录 A | [缩略词汇总](book/src/98-abbreviations.md) | 200+ 术语速查 |
 | 附录 C | [邮件产品名录](book/src/99z-appendix-c-product-catalog.md) | MUA/MTA/MSA/MDA/Antivirus/Antispam/Milter 分类 |
+| 附录 D | [Debian 邮件软件包名录](book/src/99zz-appendix-debian.md) | 按功能分类的 apt 包，含 Exim4 与近 5 年活跃度标注 |
 | 附录 B | [参考材料](book/src/99-references.md) | RFC、官方规范、项目文档与延伸阅读 |
 
 ---

@@ -24,7 +24,7 @@ UUMail ( https://github.com/LeisureLinux/UUMail-Server ) is used throughout as a
 9. **Enterprise Capability Map** — the enterprise features beyond JMAP: secure email gateways (Symantec Messaging Gateway / Brightmail, Cisco Secure Email Gateway / IronPort), EDM (Mailchimp), mailing lists (Mailman), DLP, antivirus integration (Milter/ClamAV/ICAP/sandbox), and information rights management (AD RMS / Microsoft Purview IRM).
 10. **Sieve Email Filtering Language** — RFC 5228 base language, extension registry, ManageSieve (RFC 5804), JMAP Sieve (RFC 9661).
 
-Appendices: abbreviations (A–Z + port quick reference), references (official specs and project docs), and a product catalog of historical MUA/MTA/MSA/antivirus/antispam/Milter products plus mailing lists (Mailman), commercial SEGs (Symantec/Cisco/Proofpoint/Mimecast), Chinese vendors (AsiaInfo IMSA/DDEI, Qi-AnXin, Topsec), DNSBL data sources (Spamhaus SBL/XBL/PBL/ZEN/DBL, SURBL, URIBL, SpamCop, CBL) and a note on Blue Coat's actual web-gateway/DLP scope.
+Appendices: abbreviations (A–Z + port quick reference), references (official specs and project docs), a product catalog of historical MUA/MTA/MSA/antivirus/antispam/Milter products plus mailing lists (Mailman), commercial SEGs, Chinese vendors (AsiaInfo/DDEI, Qi-AnXin, Topsec) and DNSBL sources (Spamhaus, SURBL, URIBL, SpamCop, CBL), and a Debian apt package catalog by function (Exim4, Postfix, OpenSMTPD, Dovecot, Cyrus, SpamAssassin, Rspamd, OpenDKIM, notmuch, Mailman3) with 5-year activity notes.
 
 ## Sponsors of JMAP and Stalwart
 

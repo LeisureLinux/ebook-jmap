@@ -159,6 +159,17 @@
 - 奇安信邮件威胁感知系统：<https://www.qianxin.com/product/detail/pid/441>
 - 天融信产品中心：<https://www.topsec.com.cn/productx.html>
 
+## B.11 Debian 邮件软件包
+
+- Debian Package Tracker（可按包名查上游版本与维护状态）：<https://tracker.debian.org/>
+- Exim 官方文档：<https://www.exim.org/docs.html>
+- Dovecot 文档：<https://doc.dovecot.org/>
+- Cyrus IMAP 文档：<https://www.cyrusimap.org/imap/>
+- OpenSMTPD：<https://www.opensmtpd.org/>
+- Claws Mail：<https://www.claws-mail.org/>
+- notmuch：<https://notmuchmail.org/>
+- public-inbox：<https://public-inbox.org/>
+
 ## B.8 延伸阅读
 
 - 《Email System Architecture》（RFC 5598）
