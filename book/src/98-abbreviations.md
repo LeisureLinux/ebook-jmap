@@ -15,6 +15,8 @@
 | ARF | Abuse Reporting Format | 滥用报告格式 |
 | A2 / A2F | Authenticated Received Chain（相关）| 见 ARC |
 | BCC | Blind Carbon Copy | 密送 |
+| BEC | Business Email Compromise | 商业邮件欺诈 |
+| SEG | Secure Email Gateway | 安全邮件网关 |
 | BES | BlackBerry Enterprise Server | 黑莓企业服务器 |
 | BIMI | Brand Indicators for Message Identification | 品牌标识（邮件头像认证） |
 | BLOB | Binary Large Object | 二进制大对象 |
@@ -34,6 +36,7 @@
 | DAG | Database Availability Group | Exchange 数据库可用性组 |
 | DANE | DNS-based Authentication of Named Entities | 基于 DNSSEC 的证书认证 |
 | DKIM | DomainKeys Identified Mail | 域名密钥识别邮件 |
+| DLP | Data Loss Prevention | 数据防泄露 |
 | DKIM2 | DKIM version 2 | 下一代 DKIM 草案 |
 | DNSBL | DNS Blocklist | DNS 黑名单 |
 | DNSSEC | DNS Security Extensions | DNS 安全扩展 |
@@ -58,6 +61,9 @@
 | HTTPS | HTTP over TLS | 加密 HTTP |
 | IANA | Internet Assigned Numbers Authority | 互联网号码分配机构 |
 | iCalendar | Internet Calendar | 日历格式（RFC 5545） |
+| IRM | Information Rights Management | 信息权限管理 |
+| EDM | Electronic Direct Mail | 电子直邮 / 营销邮件 |
+| RMS | Rights Management Service | 权限管理服务 |
 | ICANN | Internet Corporation for Assigned Names and Numbers | 互联网名称与数字地址分配机构 |
 | IDLE | IMAP IDLE | IMAP 新邮件推送扩展 |
 | IDP | Identity Provider | 身份提供者 |
@@ -125,6 +131,8 @@
 | SMTPS | SMTP over SSL/TLS | 隐式 TLS SMTP（465） |
 | SMTPUTF8 | SMTP with UTF-8 | 国际化邮件地址扩展 |
 | SPF | Sender Policy Framework | 发件人策略框架 |
+| SMG | Symantec Messaging Gateway | 赛门铁克邮件安全网关 |
+| SAT | Sandbox / URL Analysis | 沙箱 / URL 分析（SEG 能力） |
 | SQL | Structured Query Language | 结构化查询语言 |
 | SSE | Server-Sent Events | 服务端推送事件 |
 | STARTTLS | Explicit TLS Upgrade | 明文连接升级到 TLS |

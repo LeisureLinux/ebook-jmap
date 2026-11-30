@@ -53,6 +53,7 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 第 6 章 | [自动发现与自动配置：autoconfig / autodiscover / SRV](book/src/06-autoconfig-autodiscover.md) | RFC 6186 SRV、Thunderbird XML、Outlook Autodiscover、UUMail 配置 |
 | 第 7 章 | [JMAP 完整介绍](book/src/07-jmap-complete-guide.md) | Session、capabilities、方法调用、批处理、引用、state/changes、push、WebSocket、blob、邮件数据模型 |
 | 第 8 章 | [相关 RFC 简要指南](book/src/08-rfc-guide.md) | RFC 编号索引、按主题分组、UUMail README 中出现的 RFC 速查 |
+| 第 9 章 | [企业安全能力版图：JMAP 之外的全栈组件](book/src/09-enterprise-capabilities.md) | SEG（Symantec/Cisco）、EDM（Mailchimp）、邮件列表（Mailman）、DLP、防病毒对接、IRM/RMS 权限管理 |
 | 附录 A | [缩略词汇总](book/src/98-abbreviations.md) | 200+ 术语速查 |
 | 附录 B | [参考材料](book/src/99-references.md) | RFC、官方规范、项目文档与延伸阅读 |
 
@@ -69,7 +70,7 @@ UUMail 的 README 列出它支持：
 - **安全与反垃圾**：STARTTLS/隐式 TLS、SPF/DKIM/DMARC/ARC、DNSBL、贝叶斯、灰名单；
 - **存储与认证**：RocksDB/PostgreSQL/MySQL/SQLite/FoundationDB/S3、OIDC/OAuth2/LDAP/Passkey/2FA。
 
-本书把这些名词放回它们本来所属的历史位置——这正是本书的结构。
+本书把这些名词放回它们本来所属的历史位置——这正是本书的结构。第 9 章进一步补全企业场景：商业安全网关（Symantec Messaging Gateway / Cisco Secure Email Gateway）、EDM（Mailchimp）、邮件列表（Mailman）、DLP、防病毒对接与 IRM/RMS 权限管理，说明一个完整服务端产品除了协议之外还需要哪些能力。
 
 ---
 
@@ -127,7 +128,7 @@ pandoc --to=html5 --standalone --metadata-file=metadata.yml \
 
 ## 关键词标签
 
-`jmap` `rfc8620` `rfc8621` `email` `smtp` `imap` `pop3` `exchange` `ews` `mapi-over-http` `activesync` `autodiscover` `autoconfig` `thunderbird` `outlook` `apple-mail` `android` `cloudflare-email` `resend` `aliyun-directmail` `tencentcloud-ses` `port25` `uumail` `stalwart`
+`jmap` `rfc8620` `rfc8621` `email` `smtp` `imap` `pop3` `exchange` `ews` `mapi-over-http` `activesync` `autodiscover` `autoconfig` `thunderbird` `outlook` `apple-mail` `android` `cloudflare-email` `resend` `aliyun-directmail` `tencentcloud-ses` `port25` `uumail` `stalwart` `seg` `symantec` `brightmail` `cisco-ironport` `mailchimp` `mailman` `dlp` `irm` `rms`
 
 ## License
 

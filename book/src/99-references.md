@@ -109,7 +109,21 @@
 - 腾讯云使用 465 端口发送邮件：<https://cloud.tencent.com/document/product/213/106640>
 - 腾讯云邮件推送 SMTP 服务地址：<https://cloud.tencent.com/document/product/1288/65750>
 
-## B.7 延伸阅读
+## B.7 企业安全、EDM 与权限管理
+
+- Broadcom Symantec Email Security：<https://www.broadcom.com/products/cybersecurity/email>
+- Symantec Messaging Gateway：<https://www.broadcom.com/products/cybersecurity/email/gateway>
+- Cisco Secure Email Gateway（原 IronPort ESA）：<https://www.cisco.com/c/en/us/support/security/email-security-appliance/series.html>
+- Cisco Secure Email and Web Manager（原 SMA）：<https://community.cisco.com/t5/security-knowledge-base/introduction-to-cisco-web-and-email-security-solutions/ta-p/5241232>
+- Mailchimp：<https://mailchimp.com/>
+- GNU Mailman：<https://www.list.org/>
+- Microsoft Purview Message Encryption：<https://learn.microsoft.com/en-us/purview/ome>
+- Information Rights Management in Exchange：<https://learn.microsoft.com/en-us/exchange/policy-and-compliance/information-rights-management>
+- How Azure Rights Management works (technical details)：<https://learn.microsoft.com/en-us/purview/rights-management-how-does-it-work>
+- ClamAV：<https://www.clamav.net/>
+- Amavisd-new：<https://www.ijs.si/software/amavisd/>
+
+## B.8 延伸阅读
 
 - 《Email System Architecture》（RFC 5598）
 - Fastmail 博客关于 JMAP 的设计文章

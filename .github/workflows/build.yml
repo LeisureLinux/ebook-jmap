@@ -72,6 +72,7 @@ jobs:
             src/06-*.md \
             src/07-*.md \
             src/08-*.md \
+            src/09-*.md \
             src/98-*.md \
             src/99-*.md \
             -o ../dist/jmap.pdf
@@ -98,6 +99,7 @@ jobs:
             src/06-*.md \
             src/07-*.md \
             src/08-*.md \
+            src/09-*.md \
             src/98-*.md \
             src/99-*.md \
             -o ../dist/jmap.epub
@@ -127,6 +129,7 @@ jobs:
             src/06-*.md \
             src/07-*.md \
             src/08-*.md \
+            src/09-*.md \
             src/98-*.md \
             src/99-*.md \
             -o ../dist/jmap.html

@@ -64,6 +64,7 @@ JMAP（JSON Meta Application Protocol）常被简单描述为「IMAP 的替代�
 - **第 6 章** — 自动发现与自动配置：autoconfig / autodiscover / SRV；
 - **第 7 章** — JMAP 完整介绍；
 - **第 8 章** — 相关 RFC 简要指南；
+- **第 9 章** — 企业安全能力版图：JMAP 之外的全栈组件（SEG、EDM、邮件列表、DLP、防病毒对接、IRM/RMS）；
 - **附录 A / B** — 缩略词汇总与参考材料。
 
 ## 阅读建议
@@ -73,7 +74,8 @@ JMAP（JSON Meta Application Protocol）常被简单描述为「IMAP 的替代�
 - 「国内服务器怎么发信」→ 第 5 章；
 - 「Thunderbird / Outlook 怎么自动配置」→ 第 6 章；
 - 「JMAP 到底是什么」→ 第 7 章；
-- 「某个 RFC 编号是什么意思」→ 第 8 章与附录 B。
+- 「某个 RFC 编号是什么意思」→ 第 8 章与附录 B；
+- 「企业还需要哪些安全与合规能力」→ 第 9 章。
 
 如果你想建立完整认知，建议按章节顺序读。邮件协议的历史不是一堆漂泊的名词，它们之间有强烈的因果关系。
 
