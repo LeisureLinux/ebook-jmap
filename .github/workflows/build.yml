@@ -74,6 +74,7 @@ jobs:
             src/08-*.md \
             src/09-*.md \
             src/10-*.md \
+            src/11-*.md \
             src/98-*.md \
             src/99-references.md \
             src/99z-*.md \
@@ -104,6 +105,7 @@ jobs:
             src/08-*.md \
             src/09-*.md \
             src/10-*.md \
+            src/11-*.md \
             src/98-*.md \
             src/99-references.md \
             src/99z-*.md \
@@ -137,6 +139,7 @@ jobs:
             src/08-*.md \
             src/09-*.md \
             src/10-*.md \
+            src/11-*.md \
             src/98-*.md \
             src/99-references.md \
             src/99z-*.md \

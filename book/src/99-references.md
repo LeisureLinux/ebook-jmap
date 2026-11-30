@@ -173,6 +173,15 @@
 - notmuch：<https://notmuchmail.org/>
 - public-inbox：<https://public-inbox.org/>
 
+## B.12 反垃圾邮件机制
+
+- Rspamd 官方文档：<https://docs.rspamd.com/>
+- Rspamd 架构：<https://docs.rspamd.com/developers/architecture>
+- Rspamd Actions and scores：<https://docs.rspamd.com/configuration/metrics>
+- Rspamd Reputation 模块：<https://docs.rspamd.com/modules/reputation>
+- Rspamd Greylisting 模块：<https://docs.rspamd.com/modules/greylisting>
+- Rspamd Rate limiting 模块：<https://docs.rspamd.com/modules/ratelimit>
+
 ## B.8 延伸阅读
 
 - 《Email System Architecture》（RFC 5598）
