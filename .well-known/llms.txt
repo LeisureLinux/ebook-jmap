@@ -1,0 +1,45 @@
+# JMAP Explained: From UUCP to JMAP
+
+> A free open-source Chinese ebook that maps the evolution of email systems: MTA/MSA/MDA/MRA/MUA roles, UUCP and Unix mail, POP3/IMAP/SMTP and STARTTLS, the Microsoft Exchange protocol family, Apple/Android ecosystems, cloud sending and China's outbound port-25 blocks, autoconfig/autodiscover, and a complete guide to JMAP (RFC 8620/8621). By LeisureLinux. MIT License.
+
+## What This Book Covers
+
+This ebook connects two usually separate conversations:
+
+1. How email got here — from UUCP store-and-forward, sendmail, mbox and Outlook Express / Foxmail / Thunderbird, to Exchange, Gmail, iOS/Android and modern all-in-one servers such as UUMail.
+2. What JMAP actually is — a JSON-based, HTTPS-native synchronization protocol with batching, capability negotiation, delta sync and push.
+
+UUMail ( https://github.com/LeisureLinux/UUMail-Server ) is used throughout as a concrete case: a single-binary AGPL mail server supporting SMTP, IMAP4rev2/IMAP4rev1, POP3, JMAP, MAPI over HTTP, EWS, ActiveSync 14.1/16.1, Autodiscover, CalDAV/CardDAV/WebDAV, SPF/DKIM/DMARC/ARC, DANE/MTA-STS and more.
+
+## Chapters
+
+1. **Basic Concepts and History** — MTA, MSA, MDA, MRA, MUA; UUCP; Unix → Windows 95/7/10/11; Outlook Express, Foxmail, Pegasus, Thunderbird; mail culture.
+2. **Traditional Protocols** — SMTP (25/587/465), POP3, IMAP, STARTTLS, implicit TLS, SASL, MIME, SPF/DKIM/DMARC/ARC.
+3. **Microsoft Protocol Family** — Exchange Premium → Exchange Online; MAPI, RPC over HTTP, MAPI over HTTP, EWS, ActiveSync, Autodiscover, GAL/OAB, Graph migration.
+4. **Apple and Android Ecosystems** — Apple Mail on macOS/iOS, EAS 16.1, EWS → Graph, iCloud Mail; Gmail, K-9, Foxmail, QQ Mail; server-side implications.
+5. **Cloud Sending and the Real World** — why outbound port 25 is blocked; Cloudflare Email Service, Resend, Aliyun DirectMail, Tencent Cloud SES; 465/587/API relay; deliverability.
+6. **Autoconfig / Autodiscover / SRV** — RFC 6186 SRV records, Mozilla `config-v1.1.xml`, Microsoft Autodiscover, PACC, JMAP SRV + `/.well-known/jmap`.
+7. **JMAP Complete Guide** — Session, capabilities, methodCalls, result references, createdIds, get/changes/set/query, state delta sync, SSE/WebSocket/PushSubscription, blobs, quotas, Mail/Contacts/Calendar/Sieve data models.
+8. **RFC Guide** — RFC index by topic, including all RFCs referenced in the UUMail README.
+
+Appendices: abbreviations (A–Z + port quick reference) and references (official specs and project docs).
+
+## Key JMAP Capabilities
+
+- `urn:ietf:params:jmap:core` — RFC 8620
+- `urn:ietf:params:jmap:mail` — RFC 8621
+- `urn:ietf:params:jmap:websocket` — RFC 8887
+- `urn:ietf:params:jmap:blob` — RFC 9404
+- `urn:ietf:params:jmap:quota` — RFC 9425
+- `urn:ietf:params:jmap:contacts` — RFC 9610
+- `urn:ietf:params:jmap:sieve` — RFC 9661
+- `urn:ietf:params:jmap:share` — RFC 9670
+
+## Links
+
+- Repository: https://github.com/LeisureLinux/ebook-jmap
+- Online reading: https://leisurelinux.github.io/ebook-jmap/
+- PDF: https://leisurelinux.github.io/ebook-jmap/jmap.pdf
+- ePub: https://leisurelinux.github.io/ebook-jmap/jmap.epub
+- License: MIT
+- Author: LeisureLinux (https://github.com/LeisureLinux)

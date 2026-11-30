@@ -1,0 +1,3 @@
+# ebook-jmap: ignore git history and logs
+.git/
+*.log

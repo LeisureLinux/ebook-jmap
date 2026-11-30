@@ -1,0 +1,175 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build PDF / ePub / HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pandoc + librsvg + python3 (for cover SVG→PNG)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pandoc python3 librsvg2-bin
+          pandoc --version | head -1
+          rsvg-convert --version
+
+      - name: Install TeX Live (XeLaTeX) + CJK fonts
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-lang-chinese \
+            fonts-noto-cjk \
+            fonts-noto-cjk-extra \
+            fontconfig \
+            lmodern
+          xelatex --version | head -1
+          fc-list :lang=zh-cn | head -5
+
+      - name: Render cover SVG → PNG
+        run: |
+          cd book
+          rsvg-convert -w 1200 -h 1600 cover.svg -o cover.png
+          ls -la cover.png
+
+      - name: Build PDF
+        run: |
+          mkdir -p dist
+          cd book
+          pandoc \
+            --pdf-engine=xelatex \
+            --metadata-file=metadata.yml \
+            --include-in-header=theme/latex-header.tex \
+            --toc --toc-depth=2 \
+            --from=markdown+smart+footnotes+raw_attribute \
+            --resource-path=src \
+            -V documentclass=book \
+            -V papersize=a4 \
+            src/00-preface.md \
+            src/01-*.md \
+            src/02-*.md \
+            src/03-*.md \
+            src/04-*.md \
+            src/05-*.md \
+            src/06-*.md \
+            src/07-*.md \
+            src/08-*.md \
+            src/98-*.md \
+            src/99-*.md \
+            -o ../dist/jmap.pdf
+
+      - name: Build ePub
+        run: |
+          mkdir -p dist
+          cd book
+          pandoc \
+            --to=epub3 \
+            --metadata-file=metadata.yml \
+            --css=theme/epub.css \
+            --toc --toc-depth=3 \
+            --number-sections \
+            --from=markdown+smart+footnotes+raw_attribute \
+            --resource-path=src \
+            --epub-cover-image=cover.png \
+            src/00-preface.md \
+            src/01-*.md \
+            src/02-*.md \
+            src/03-*.md \
+            src/04-*.md \
+            src/05-*.md \
+            src/06-*.md \
+            src/07-*.md \
+            src/08-*.md \
+            src/98-*.md \
+            src/99-*.md \
+            -o ../dist/jmap.epub
+
+      - name: Strip ePub landmarks nav (post-processing)
+        run: python3 scripts/strip_landmarks.py
+
+      - name: Build HTML (standalone)
+        run: |
+          mkdir -p dist
+          cd book
+          pandoc \
+            --to=html5 --standalone \
+            --metadata-file=metadata.yml \
+            --toc --toc-depth=3 \
+            --number-sections \
+            --from=markdown+smart+footnotes+raw_attribute \
+            --resource-path=src \
+            --css=theme/html.css \
+            --self-contained \
+            src/00-preface.md \
+            src/01-*.md \
+            src/02-*.md \
+            src/03-*.md \
+            src/04-*.md \
+            src/05-*.md \
+            src/06-*.md \
+            src/07-*.md \
+            src/08-*.md \
+            src/98-*.md \
+            src/99-*.md \
+            -o ../dist/jmap.html
+
+      - name: Prepare GitHub Pages site
+        run: |
+          mkdir -p site
+          cp dist/jmap.pdf  site/jmap.pdf
+          cp dist/jmap.epub site/jmap.epub
+          cp dist/jmap.html site/jmap.html
+          cp book/theme/landing.html site/index.html
+          cp book/theme/robots.txt  site/robots.txt
+          cp book/theme/sitemap.xml site/sitemap.xml
+          cp llms.txt site/llms.txt
+          mkdir -p site/.well-known
+          cp llms.txt site/.well-known/llms.txt
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Upload build artifacts (PDF + ePub)
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmap-${{ github.ref_name }}
+          path: |
+            dist/jmap.pdf
+            dist/jmap.epub
+          retention-days: 30
+
+      - name: Attach to GitHub Release (on tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/jmap.pdf
+            dist/jmap.epub

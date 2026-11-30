@@ -1,0 +1,49 @@
+---
+title: "邮件协议演化史：从 UUCP 到 JMAP"
+subtitle: "JMAP Explained — From UUCP and SMTP to JSON Meta Application Protocol"
+author: "LeisureLinux"
+date: "2026年11月"
+lang: "zh-CN"
+publisher: "LeisureLinux"
+subject:
+  - "Email"
+  - "JMAP"
+  - "SMTP"
+  - "IMAP"
+  - "Exchange"
+  - "Autoconfig"
+keywords:
+  - "jmap"
+  - "rfc8620"
+  - "rfc8621"
+  - "email"
+  - "smtp"
+  - "imap"
+  - "pop3"
+  - "exchange"
+  - "ews"
+  - "mapi-over-http"
+  - "activesync"
+  - "autodiscover"
+  - "autoconfig"
+  - "thunderbird"
+  - "outlook"
+  - "apple-mail"
+  - "android"
+  - "cloudflare-email"
+  - "resend"
+  - "aliyun-directmail"
+  - "tencentcloud-ses"
+  - "port25"
+  - "uumail"
+  - "stalwart"
+description: |
+  免费开源电子书：沿着邮件系统的演化路径，讲清楚 MTA/MSA/MDA/MRA/MUA、UUCP、
+  SMTP/POP3/IMAP/STARTTLS、微软 Exchange 协议族、苹果与安卓邮件生态、
+  国内 25 端口封锁与云发信通道、autoconfig/autodiscover 自动发现，
+  并完整介绍 JMAP（RFC 8620/8621）及其扩展 RFC。以 UUMail 开源邮件服务器的
+  多协议实现为贯穿案例。
+rights: "© 2026 LeisureLinux. Released under MIT License."
+ibooks:
+  version: 1.0.0
+...

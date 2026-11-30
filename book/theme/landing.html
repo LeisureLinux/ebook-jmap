@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邮件协议演化史：从 UUCP 到 JMAP | 开源电子书</title>
+<meta name="description" content="免费开源电子书：从 UUCP、Unix、Outlook Express、Foxmail 讲到 SMTP/IMAP/POP3、Exchange 协议族、Apple/Android、国内 25 端口封锁、autoconfig/autodiscover，并完整介绍 JMAP (RFC 8620/8621)。">
+<meta name="keywords" content="JMAP, RFC 8620, RFC 8621, email protocols, SMTP, IMAP, POP3, Exchange, EWS, MAPI over HTTP, ActiveSync, autodiscover, autoconfig, Thunderbird, Outlook, Apple Mail, Android, 25端口, UUMail, 电子书">
+<meta name="author" content="LeisureLinux">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://leisurelinux.github.io/ebook-jmap/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="邮件协议演化史：从 UUCP 到 JMAP">
+<meta property="og:description" content="免费开源中文电子书：把邮件系统的角色、协议、客户端生态与 JMAP 完整串成一条演化线。">
+<meta property="og:url" content="https://leisurelinux.github.io/ebook-jmap/">
+<meta property="og:image" content="https://leisurelinux.github.io/ebook-jmap/cover.png">
+<meta property="og:site_name" content="LeisureLinux Ebooks">
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="邮件协议演化史：从 UUCP 到 JMAP">
+<meta name="twitter:description" content="免费开源电子书：从 UUCP 讲到 JMAP 的邮件协议演化史。">
+<meta name="twitter:image" content="https://leisurelinux.github.io/ebook-jmap/cover.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "邮件协议演化史：从 UUCP 到 JMAP",
+  "alternateName": "JMAP Explained",
+  "author": {"@type": "Organization", "name": "LeisureLinux", "url": "https://github.com/LeisureLinux"},
+  "datePublished": "2026-11",
+  "description": "免费开源中文电子书：邮件系统角色、传统协议、Exchange 协议族、苹果与安卓生态、云发信、自动发现与 JMAP 完整介绍。",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://leisurelinux.github.io/ebook-jmap/",
+  "image": "https://leisurelinux.github.io/ebook-jmap/cover.png",
+  "genre": "Technical / Email / Protocols",
+  "encodingFormat": ["application/pdf", "application/epub+zip", "text/html"],
+  "bookFormat": "EBook",
+  "isAccessibleForFree": true,
+  "publisher": {"@type": "Organization", "name": "LeisureLinux"}
+}
+</script>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', sans-serif; color: #10233a; background: #f6f9fc; line-height: 1.75; }
+  .hero { background: linear-gradient(135deg, #0b1d3a 0%, #123a63 55%, #1f6f8b 100%); color: #fff; padding: 4.5em 1em 3.5em; text-align: center; }
+  .hero h1 { font-size: 2.4em; margin-bottom: .2em; }
+  .hero .subtitle { font-size: 1.15em; opacity: .88; margin-bottom: 1.6em; }
+  .actions { margin-top: 2em; display: flex; gap: 1em; justify-content: center; flex-wrap: wrap; }
+  .actions a { display: inline-block; padding: .7em 1.8em; border-radius: 6px; text-decoration: none; font-weight: 600; transition: transform .15s; }
+  .actions a:hover { transform: translateY(-2px); }
+  .btn-primary { background: #00d2ff; color: #0b1d3a; }
+  .btn-download { background: #28a745; color: #fff; }
+  .btn-secondary { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+  .container { max-width: 940px; margin: 0 auto; padding: 2em 1.5em; }
+  .section { margin-bottom: 3em; }
+  .section h2 { font-size: 1.55em; color: #123a63; border-bottom: 3px solid #00d2ff; padding-bottom: .3em; margin-bottom: .9em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1em; }
+  .card { background: #fff; border-radius: 8px; padding: 1.2em; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-left: 4px solid #00d2ff; }
+  .card strong { color: #123a63; }
+  .code { background: #0b1d3a; color: #b8f3ff; border-radius: 8px; padding: 1.2em 1.5em; overflow-x: auto; font-family: 'Fira Code', Consolas, monospace; font-size: .9em; line-height: 1.6; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .6em .9em; text-align: left; border-bottom: 1px solid #dce6ef; }
+  th { background: #123a63; color: #fff; }
+  footer { text-align: center; padding: 2em; color: #667; border-top: 1px solid #dce6ef; }
+  footer a { color: #123a63; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <h1>邮件协议演化史</h1>
+  <p class="subtitle">从 UUCP 到 JMAP — 免费开源中文电子书</p>
+  <div class="actions">
+    <a class="btn-primary" href="jmap.html">📖 在线阅读</a>
+    <a class="btn-download" href="jmap.pdf">📄 下载 PDF</a>
+    <a class="btn-download" href="jmap.epub">📱 下载 ePub</a>
+    <a class="btn-secondary" href="https://github.com/LeisureLinux/ebook-jmap">⭐ GitHub</a>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section">
+    <h2>为什么需要这本书</h2>
+    <p>邮件系统的知识常常是碎片化的：运维查「25 端口被封」，开发者查「JMAP 和 IMAP 区别」，普通用户疑惑「为什么 Outlook 要 Autodiscover」。本书把这些碎片串成一条时间线和一个坐标系——从 Unix 的 UUCP、sendmail、mbox，到 Outlook Express、Foxmail、Thunderbird，再到 Exchange、移动推送、云发信与 JMAP。</p>
+    <p style="margin-top:.8em;">以 <a href="https://github.com/LeisureLinux/UUMail-Server">UUMail 悠邮</a> README 中列举的多协议能力为贯穿案例：SMTP、IMAP、POP3、JMAP、MAPI over HTTP、EWS、ActiveSync、CalDAV/CardDAV、autoconfig/autodiscover、SPF/DKIM/DMARC/ARC 等。</p>
+  </section>
+
+  <section class="section">
+    <h2>全书八章 + 两个附录</h2>
+    <div class="grid">
+      <div class="card"><strong>第 1 章</strong><br>基本概念与演化史：MTA/MSA/MDA/MRA/MUA、UUCP、Unix→Windows→移动端、邮件文化</div>
+      <div class="card"><strong>第 2 章</strong><br>传统协议：SMTP 25/587/465、POP3、IMAP、STARTTLS、MIME、SASL、SPF/DKIM/DMARC</div>
+      <div class="card"><strong>第 3 章</strong><br>微软协议族：Exchange 版本史、MAPI over HTTP、EWS、ActiveSync、Autodiscover、Graph 迁移</div>
+      <div class="card"><strong>第 4 章</strong><br>苹果与安卓生态：Apple Mail/iOS/macOS、EAS/EWS/Graph、Gmail、Foxmail、K-9</div>
+      <div class="card"><strong>第 5 章</strong><br>云发信：25 端口封锁、Cloudflare/Resend/阿里云 DirectMail/腾讯云 SES、465/587/API 中继</div>
+      <div class="card"><strong>第 6 章</strong><br>自动发现：RFC 6186 SRV、Thunderbird autoconfig XML、Outlook Autodiscover、JMAP SRV</div>
+      <div class="card"><strong>第 7 章</strong><br>JMAP 完整介绍：Session、capabilities、方法调用、批处理、state/changes、push、WebSocket、blob、邮件数据模型</div>
+      <div class="card"><strong>第 8 章</strong><br>相关 RFC 指南与附录：缩略词汇总、参考材料</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>JMAP 速览</h2>
+    <div class="code">GET /.well-known/jmap → Session (capabilities, accounts, apiUrl)
+
+POST apiUrl
+{
+  "using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"],
+  "methodCalls": [
+    ["Email/query", {"accountId": "A1", "limit": 10}, "q"],
+    ["Email/get",  {"ids": {"resultOf": "q", "path": "/ids"}}, "g"]
+  ]
+}
+
+state + /changes → 增量同步
+SSE / WebSocket / PushSubscription → 推送</div>
+  </section>
+
+  <section class="section">
+    <h2>核心 RFC</h2>
+    <table>
+      <tr><th>RFC</th><th>主题</th></tr>
+      <tr><td>8620</td><td>JMAP 核心协议</td></tr>
+      <tr><td>8621</td><td>JMAP Mail 数据模型</td></tr>
+      <tr><td>8887</td><td>JMAP over WebSocket</td></tr>
+      <tr><td>9404 / 9425</td><td>Blob 管理 / 配额</td></tr>
+      <tr><td>9610 / 9661 / 9670</td><td>通讯录 / Sieve / 共享</td></tr>
+      <tr><td>5321 / 3501 / 9051</td><td>SMTP / IMAP4rev1 / IMAP4rev2</td></tr>
+    </table>
+  </section>
+</div>
+
+<footer>
+  <p><a href="https://github.com/LeisureLinux/ebook-jmap">GitHub</a> · <a href="jmap.html">在线阅读</a> · <a href="jmap.pdf">PDF</a> · <a href="jmap.epub">ePub</a> · <a href="llms.txt">llms.txt</a></p>
+  <p>MIT License — © 2026 <a href="https://github.com/LeisureLinux">LeisureLinux</a></p>
+</footer>
+</body>
+</html>
