@@ -4,7 +4,7 @@
 
 ## C.1 MUA：邮件用户代理（客户端） {.unnumbered}
 
-### 图形化客户端
+### 图形化客户端 {.unnumbered}
 
 | 产品 | 作者/公司 | 年代 | 协议/特点 | 状态 |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@
 | Evolution | GNOME | 2000– | Linux 邮件/日历，Exchange 支持 | 活跃（开源） |
 | GEOS / Claris Emailer 等 | 各家 | 1990s | 早期 Mac 客户端 | 退役 |
 
-### 终端客户端
+### 终端客户端 {.unnumbered}
 
 | 产品 | 说明 |
 |---|---|
@@ -35,7 +35,7 @@
 | `mailx` / `bsd-mailx` / `s-nail` | Unix `mail` 的现代实现 |
 | `alpine` | pine 的官方后续维护版本 |
 
-### 邮件列表与 EDM（非 MUA，但与邮件文化密切相关）
+### 邮件列表与 EDM（非 MUA，但与邮件文化密切相关） {.unnumbered}
 
 | 产品 | 说明 |
 |---|---|

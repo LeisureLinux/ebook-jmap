@@ -161,7 +161,7 @@ _autodiscover._tcp.example.com. 3600 IN SRV 0 0 443 mail.example.com.
 - `OWAUrl`；
 - 用户显示名与邮箱 DN。
 
-### 6.4.1 安全注意事项
+### 安全注意事项
 
 Autodiscover 曾被用于凭据窃取攻击，常见手法：
 

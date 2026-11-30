@@ -2,7 +2,7 @@
 
 > 前面几章把反垃圾当作「一组功能」列过。本章把它拆开：一封邮件进来，DNSBL 怎么查、信誉怎么算、灰名单为什么有用、速率限制防的是什么、Rspamd 的符号与动作如何决策，以及 UUMail/Stalwart 与 Rspamd 到底是什么关系。
 
-## 11.1 Rspamd 是什么
+## Rspamd 是什么
 
 Rspamd 是一个高性能的开源邮件过滤系统与**邮件处理框架**。它作为独立守护进程运行在 MTA 旁边：
 
@@ -25,7 +25,7 @@ Internet → MTA（Postfix/Sendmail/Exim/UUMail）
 
 Rspamd 和 SpamAssassin 是两代产品：SpamAssassin 用 Perl、规则文本配置、串行处理；Rspamd 用 C + Lua、Hyperscan 正则、异步 DNS，速度与并发能力显著更强。
 
-## 11.2 处理流水线：五个阶段
+## 处理流水线：五个阶段
 
 Rspamd 把一封邮件分成五个阶段处理：
 
@@ -35,7 +35,7 @@ Rspamd 把一封邮件分成五个阶段处理：
 4. **Post-filters**：神经网络、灰名单决策、最终动作调整；
 5. **Action decision**：按总分决定 `no action`、`greylist`、`add header`、`rewrite subject`、`reject`、`quarantine`、`discard`。
 
-### 11.2.1 符号（Symbol）与权重
+### 符号（Symbol）与权重
 
 Rspamd 的每个规则命中后产生一个 **symbol**，带浮点权重（可正可负）：
 
@@ -51,7 +51,7 @@ symbol "RWL_SPAMHAUS_WL_IND" {
 - `one_shot`：同一规则多次命中只取最大权重，防止重复放大；
 - `grow_factor`：同一规则重复命中时逐次放大权重，默认 1.0。
 
-### 11.2.2 动作阈值
+### 动作阈值
 
 默认阈值（`local.d/actions.conf`）：
 
@@ -65,7 +65,7 @@ greylist   = 4;    -- 灰名单（临时拒收）
 
 > 调优经验：误报多就调高 `add_header`；垃圾漏得多就调低，但保持 `greylist < add_header`。
 
-## 11.3 DNSBL：实时黑名单如何工作
+## DNSBL：实时黑名单如何工作
 
 DNSBL（DNS-based Blackhole List / RBL）把「黑名单查询」变成 DNS 查询：
 
@@ -86,7 +86,7 @@ Rspamd 的 RBL 模块特点：
 
 **注意合规**：Spamhaus 公共镜像有 Fair Use Policy，大流量或商业用途需订阅 Datafeed。配置时优先用 ZEN 一次查询代替 SBL+XBL+PBL 多次查询。
 
-## 11.4 信誉（Reputation）如何工作
+## 信誉（Reputation）如何工作
 
 Rspamd 的 reputation 模块监控各类对象的历史行为，动态调整分数：
 
@@ -111,7 +111,7 @@ group "reputation" {
 
 直观理解：DNSBL 回答「这个 IP 在不在坏名单」，信誉回答「这个对象长期的口碑怎么样」。前者是静态黑名单，后者是动态评分。
 
-## 11.5 灰名单（Greylisting）如何工作
+## 灰名单（Greylisting）如何工作
 
 灰名单基于一个简单观察：**合法 MTA 遇到临时失败会自动重试；垃圾邮件机器人通常一次失败就放弃**。
 
@@ -142,7 +142,7 @@ timeout = 300;    -- 5 分钟内重试则放行
 
 与服务端的「灰名单」概念对应：Exchange 没有内置灰名单，Postfix 常用 `postgrey`/`sqlgrey`，UUMail 内置灰名单（配置 `greylist_for` 与 `grey_list_expiry`），Rspamd 用 Redis 实现。
 
-## 11.6 速率限制（Rate Limiting）
+## 速率限制（Rate Limiting）
 
 限流防的不是垃圾邮件，而是**账号被盗后疯狂发信**和**暴力枚举收件人**。
 
@@ -172,7 +172,7 @@ rates {
 
 UUMail 侧：README 提到「入站限流与过滤」「速率限制」与自动封禁扫描/攻击 IP，属于连接层与服务层；更细的按用户令牌桶可交给 Rspamd 或 MTA 策略服务。
 
-## 11.7 Rspamd 的核心规则模块
+## Rspamd 的核心规则模块
 
 | 模块 | 类型 | 作用 |
 |---|---|---|
@@ -196,7 +196,7 @@ UUMail 侧：README 提到「入站限流与过滤」「速率限制」与自动
 
 中文邮件场景要特别关注 `language` 与 `bayes` 的 CJK 支持，以及把国内常见发信源加进白名单/黑名单映射。
 
-## 11.8 UUMail / Stalwart 与 Rspamd 的关系（重要澄清）
+## UUMail / Stalwart 与 Rspamd 的关系（重要澄清）
 
 这是本章最容易误解的地方。根据 UUMail 源码（包括 `crates/spam-filter/` 整个模块与 `crates/common/src/config/mailstore/spamfilter.rs`）核实：
 
@@ -231,7 +231,7 @@ Internet → UUMail SMTP（内置过滤 + Milter 阶段）
 
 所以准确表述是：**UUMail 提供了对接 Rspamd 的通道（Milter），而不是「利用 Rspamd 规则」——规则引擎各跑各的**。如果你的组织已经有一套成熟的 Rspamd 规则/训练数据，可以通过 Milter 把它接到 UUMail 前面；如果从零开始，UUMail 内置过滤器已经覆盖大部分常见需求。
 
-## 11.9 典型部署组合
+## 典型部署组合
 
 | 场景 | 推荐组合 |
 |---|---|
@@ -241,7 +241,7 @@ Internet → UUMail SMTP（内置过滤 + Milter 阶段）
 | 企业合规 | SEG（Symantec/Cisco）+ 内部 UUMail/Exchange，DLP 在 SEG |
 | 研发/测试 | Rspamd WebUI 调规则，`rspamc` 命令行扫描样本 |
 
-## 11.10 小结
+## 小结
 
 - Rspamd 用「符号 + 权重 + 动作阈值」做决策，MTA 负责执行；
 - DNSBL 是 DNS 查询式的实时黑名单，注意查询对象类型与 Fair Use Policy；

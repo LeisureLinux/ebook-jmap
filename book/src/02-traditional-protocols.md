@@ -31,7 +31,7 @@ S: 250 2.0.0 Ok: queued as ABC123
 C: QUIT
 ```
 
-### 2.1.1 关键端口：25、587、465
+### 关键端口：25、587、465
 
 | 端口 | 用途 | 加密方式 | 典型使用者 |
 |---|---|---|---|
@@ -46,18 +46,42 @@ C: QUIT
 
 现代客户端不应把 25 当作提交端口，云厂商也通常封锁 25 的出站。
 
-### 2.1.2 ESMTP 扩展与 EHLO
+### ESMTP 扩展与 EHLO
 
-`EHLO` 取代旧的 `HELO`，服务器用 250 多行响应列出扩展：
+早期 SMTP（RFC 821）用 `HELO` 打招呼，客户端单方面声明自己的主机名，服务器回答一行 `250 OK`。随着功能增加，这种一行响应不够用了。ESMTP（RFC 1869，后并入 RFC 5321）引入 `EHLO`：服务器用**多行 250 响应**列出自己支持的扩展，客户端据此决定后续能用哪些命令。
 
-- `STARTTLS`：升级到 TLS；
-- `AUTH`：认证机制；
-- `SIZE`：大小限制；
-- `8BITMIME`、`SMTPUTF8`：大内容与国际化地址；
-- `PIPELINING`：流水线发送命令；
-- `DSN` / `ENHANCEDSTATUSCODES`：投递状态通知。
+一次完整的 EHLO 交互：
 
-这些扩展是渐进式标准化：基础协议不变，能力通过 EHLO 声明。JMAP 的 capability URI 与这种做法在思想上类似，但表达方式更结构化。
+```text
+C: EHLO client.example.net
+S: 250-mail.example.com Hello client.example.net
+S: 250-PIPELINING
+S: 250-SIZE 52428800
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-AUTH PLAIN LOGIN
+S: 250-ENHANCEDSTATUSCODES
+S: 250-DSN
+S: 250 SMTPUTF8          ← 最后一行无连字符，表示响应结束
+```
+
+每行 `250-` 是中间行，`250 `（250 后直接空格）是最后一行。客户端必须逐行解析，收集扩展名与参数。
+
+**常见扩展**：
+
+| 扩展 | 作用 |
+|---|---|
+| `STARTTLS` | 明文连接升级到 TLS；升级后**必须重新 EHLO**，因为扩展集可能改变（AUTH 通常在 TLS 后才出现） |
+| `AUTH` | 列出支持的认证机制（PLAIN、LOGIN、CRAM-MD5、XOAUTH2、GSSAPI 等） |
+| `SIZE` | 服务器接受的最大邮件尺寸，避免传输到一半才被拒 |
+| `8BITMIME` / `SMTPUTF8` | 8 位内容与国际化邮件地址（中文域名/邮箱） |
+| `PIPELINING` | 客户端可连续发多条命令而不等逐条响应，降低高延迟链路的往返次数 |
+| `DSN` / `ENHANCEDSTATUSCODES` | 投递状态通知与结构化状态码（如 `5.1.1 User unknown`） |
+| `ETRN` / `ATRN` | 按需触发队列投递（拨号时代遗留） |
+
+**与 JMAP capability 的对照**：EHLO 是「命令级」的能力声明——服务器列出命令名与参数；JMAP 的 Session 里 `capabilities` 是「数据模型级」的声明——用 URI 标识能力（如 `urn:ietf:params:jmap:mail`），并附带结构化参数（如 `maxSizeUpload`）。两者解决同一类问题：客户端不需要猜服务器支持什么。区别在于表达能力和结构化程度——JMAP 可以直接告诉你「每次请求最多 16 个方法调用」，而 EHLO 只能说 `SIZE 52428800`。
+
+> 排障提示：用 `swaks --server mail.example.com:587 -tls` 可以直接看到 EHLO 响应；如果 AUTH 没出现在 STARTTLS **之后**的 EHLO 里，客户端就不会尝试认证。
 
 ## POP3：把邮件取回本地
 
@@ -95,7 +119,7 @@ C: QUIT
 
 UUMail README 明确列出 POP3 支持 STLS、SASL 与其它扩展。这说明它面向的不只是「最简 POP3」，而是现代客户端可能需要的完整能力集。
 
-### 2.2.1 POP3 的历史价值与局限
+### POP3 的历史价值与局限
 
 POP3 的价值观是「简单」。它非常适合：
 
@@ -151,7 +175,7 @@ S: * 1 FETCH (UID 42 FLAGS (\Recent) BODY[HEADER.FIELDS (SUBJECT FROM)] {78}...)
 S: a4 OK FETCH completed
 ```
 
-### 2.3.1 IMAP 的扩展生态
+### IMAP 的扩展生态
 
 IMAP 的灵活性来自扩展，但复杂性也来自扩展：
 
@@ -166,7 +190,7 @@ IMAP 的灵活性来自扩展，但复杂性也来自扩展：
 
 客户端与服务端必须同时支持某个扩展，才能真正受益。UUMail README 宣称支持 IMAP4rev2/IMAP4rev1 以及大量扩展，意义就在这里。
 
-### 2.3.2 为什么 IMAP 在移动端吃力
+### 为什么 IMAP 在移动端吃力
 
 IMAP 的会话是有状态的命令流。客户端要同步一个邮箱，通常要：
 
@@ -216,17 +240,19 @@ UUMail README 提到 DANE、MTA-STS 和 SMTP TLS 报告，说明它把传输安�
 
 ## MIME：邮件里为什么能有附件和 HTML
 
-RFC 5322 定义的是「文本消息框架」。真正让邮件承载附件、HTML、多语言内容的，是 MIME（Multipurpose Internet Mail Extensions，RFC 2045–2049）。
+RFC 5322 定义的是「文本消息框架」，它假设邮件是 7 位 ASCII 文本。真正让邮件承载附件、HTML、多语言内容的，是 **MIME（Multipurpose Internet Mail Extensions，RFC 2045–2049）**。理解 MIME，也就理解了email乱码这个最古老、最持久的问题。
+
+### MIME 的基本结构
 
 MIME 引入：
 
-- `Content-Type`：text/plain、text/html、multipart/alternative、multipart/mixed；
-- `Content-Transfer-Encoding`：7bit、quoted-printable、base64；
+- `Content-Type`：text/plain、text/html、multipart/alternative、multipart/mixed、application/pdf；
+- `Content-Transfer-Encoding`：7bit、8bit、quoted-printable、base64、binary；
 - `Content-Disposition`：inline、attachment；
--boundary：分隔 multipart 各部分；
-- `charset`：字符编码。
+- `boundary`：分隔 multipart 各部分；
+- `charset`：字符集（UTF-8、GB2312、ISO-8859-1、Big5）。
 
-一封带附件和 HTML 的邮件可能长这样：
+一封带附件和 HTML 的邮件：
 
 ```text
 From: ...
@@ -240,8 +266,9 @@ Content-Type: multipart/alternative; boundary="inner"
 
 --inner
 Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-纯文本版本
+=E4=BD=A0=E5=A5=BD
 --inner
 Content-Type: text/html; charset=utf-8
 
@@ -256,7 +283,60 @@ JVBERi0xLjQK...
 --outer--
 ```
 
-JMAP 的 `Email` 对象不是直接把 MIME 当成 JSON，而是提供结构化属性与 `hasAttachment`、`attachments`、正文相关属性，同时保留blob 与原始 MIME 的访问能力。这是「Web 友好」与「兼容历史邮件格式」之间的折中。
+### 乱码的根源：charset 与 Content-Transfer-Encoding 是两件事
+
+这是邮件乱码最常见的误解。Two different concepts：
+
+1. **charset（字符集）**：定义「字节如何变成文字」。GB2312 里两个字节是一个汉字，UTF-8 里同一个汉字是三个字节。它写在 `Content-Type: text/plain; charset=...` 里；
+2. **Content-Transfer-Encoding（传输编码）**：定义「如何把任意字节安全塞进 7 位 SMTP 通道」。Base64 把 3 字节变成 4 个 ASCII 字符；Quoted-Printable 把非 ASCII 字节写成 `=XX`。
+
+乱码通常来自：
+
+- **charset 声明错误或缺失**：发件人用 GBK 编码却标 `charset=utf-8`，收件人按 UTF-8 解读 → 出现「锘匡豢」这类乱码；
+- **收件端猜错 charset**：早期客户端不遵守声明，按本地系统默认编码猜；
+- **双重编码**：同一段文字被编码两次，只解码一次；
+- **SMTP 服务器改写了正文**：中途网关重新编码或换行，破坏 base64/QP；
+- **主题头没编码**：RFC 2047 要求主题里的非 ASCII 用 `=?utf-8?B?...?=` 编码，漏了就乱码。
+
+> 经验：看到 `æ–‡å—å†…å®¹` 这类「UTF-8 被当 Latin-1 读」的乱码，基本可以断定是 charset 声明/识别问题，而不是传输编码问题。
+
+### 上古时代：uuencode / uudecode
+
+在 MIME 普及之前，Unix 世界用 **uuencode / uudecode**（Unix-to-Unix encoding）把二进制文件转成 ASCII 文本，通过邮件发送：
+
+```text
+begin 644 photo.jpg
+M_]C_X  02D9)1@ ! 0$ 2 8  !_...
+...
+end
+```
+
+- uuencode 把 3 字节编码成 4 个可打印字符（范围 33–95），输出以 `begin <权限> <文件名>` 开头、`end` 结尾；
+- 收件人复制整段文本，存成 `.uue` 文件，运行 `uudecode` 还原二进制；
+- 它在 UUCP 时代和早期 Usenet 上非常普遍，至今偶尔还能在老邮件归档里看到；
+- 缺点：格式没有标准化为邮件头，客户端不会自动识别，必须手工解码；对非 Unix 系统不友好。
+
+MIME 的 base64 可以看作 uuencode 的标准化继任者：同样把二进制映射成 ASCII，但有了统一的头字段与 multipart 结构，客户端能自动解码并展示附件。
+
+### Base64 与 Quoted-Printable 怎么选
+
+| 编码 | 原理 | 适合 | 缺点 |
+|---|---|---|---|
+| base64 | 3 字节 → 4 个 ASCII 字符（64 字符集） | 二进制附件、任意字节 | 体积膨胀约 33%，不可读 |
+| quoted-printable | 非 ASCII 字节写成 `=XX`，可打印字符保留 | 以 ASCII 为主、夹少量非 ASCII 的文本 | 需正确处理软换行 `=` |
+| 7bit / 8bit | 不编码，直接传输 | 纯 ASCII / 支持 8 位的通道 | 依赖通道能力 |
+
+中文邮件正文若用 quoted-printable，UTF-8 的三个字节会变成 `=E4=BD=A0` 这种形式——它不是乱码，只是编码后的样子，客户端会还原。
+
+### 8BITMIME 与 SMTPUTF8
+
+- **8BITMIME**（RFC 1652）：SMTP 扩展，允许正文直接传 8 位字节，不必 base64；
+- **SMTPUTF8**（RFC 6531）：允许邮件地址与头部字段直接使用 UTF-8，解决中文邮箱名/域名问题；
+- 两者都要在 EHLO 里声明、双方都支持才生效（回看第 2 章的 EHLO 一节）。
+
+### 与 JMAP 的关系
+
+JMAP 的 `Email` 对象不直接把 MIME 当 JSON 暴露，而是提供结构化属性：`hasAttachment`、`attachments`、`textBody`、`htmlBody`、`bodyStructure`，每个 body part 带 `blobId`、`size`、`charset`、`disposition`。客户端用 `blobId` 从 `downloadUrl` 取原始字节。这是「Web 友好」与「兼容历史邮件格式」之间的折中——底层仍是 MIME，上层给了干净的对象模型。
 
 ## 认证：从明文密码到 OAuth 2.0
 
@@ -274,12 +354,52 @@ SMTP/IMAP/POP3 都需要认证。常见机制：
 
 ## 身份校验：SPF/DKIM/DMARC/ARC
 
-传统 SMTP 设计时没有强身份概念：任何人都可以声称自己是 `From: alice@example.com`。后来形成一层「外挂式」身份验证体系：
+传统 SMTP 设计时没有强身份概念：任何人都可以声称自己是 `From: alice@example.com`。后来形成一层「外挂式」身份验证体系。用**纸质信件（snail mail）**来类比，最容易理解。
 
-- **SPF**（RFC 7208）：用 DNS TXT 声明哪些 IP 可以为域名发信；
-- **DKIM**（RFC 6376，DKIM2 草案中）：域名用私钥对邮件部分头/体签名，接收方用 DNS 公钥验证；
-- **DMARC**（RFC 7489）：把 SPF/DKIM 结果与 `From` 域对齐，并定义拒收/隔离策略与报告；
-- **ARC**（RFC 8617）：转发链签名，避免合法转发被 DMARC 破坏。
+想象你收到一封挂号信：
+
+- **信封上的寄件人地址**：相当于 SMTP 信封的 `MAIL FROM`（Return-Path）；
+- **信纸落款的署名**：相当于邮件头的 `From:`；
+- 邮递员只看信封地址决定退信往哪寄，收信人只看信纸署名判断「谁写的信」。
+
+骗子可以随便在信纸上写「张三」，也可以随便在信封上写「李四」——两者可以不一致。电子邮件身份校验做的，就是给这套「谁说自己是 who」加上可验证的证据。
+
+### SPF：核对信封上的寄件地址
+
+**SPF**（RFC 7208）相当于：一个小区在物业处登记了「本小区的信件只能由这几辆邮车送出」。收件方邮局查信封上的发件域名，去 DNS 问：这个域名的授权发信 IP 列表里，有没有眼前这辆邮车（连接 IP）？
+
+- 有 → SPF Pass；没有 → Fail。
+- 查的是**信封地址**，不是信纸署名。
+
+局限：邮件转发时，新的邮车不是原域名授权的，SPF 会失败；信封地址也容易被伪造。
+
+### DKIM：信封上的防拆封火漆印
+
+**DKIM**（RFC 6376，DKIM2 草案中）相当于：发件人在信封封口盖了一个**独特的火漆印**，印章图案用只有发件人有的模具压出来，任何人拆封都会破坏印记。技术上：发件域名用私钥对邮件的部分头与正文做签名，签名放在 `DKIM-Signature` 头里；收件方从 DNS 取该域名的公钥验证签名。
+
+- 验签通过 → 这封信确实由该域名签过，且传输途中未被改动；
+- 签名覆盖的是**内容**，与走哪辆邮车无关，所以转发后依然有效（只要内容没改）。
+
+局限：只证明「域名签过」，不保证这个域名和信纸署名是同一个域名。
+
+### DMARC：要求信封与署名对齐
+
+**DMARC**（RFC 7489）相当于物业规定：「信纸署名是 example.com 的信，信封寄件地址或火漆印也必须属于 example.com，否则按假货处理」。技术上：把 SPF/DKIM 的验证结果与邮件头 `From:` 的域名做**对齐（alignment）**检查，并要求至少一项通过且对齐；再按域名发布的策略执行 `none`（只记录）/`quarantine`（进垃圾箱）/`reject`（拒收），并发送报告。
+
+这正是纸质信件世界里最缺的一环：既看信封，也看署名，还要求两者对得上。
+
+### ARC：转发时的信任接力
+
+**ARC**（RFC 8617）解决 mailing list 与转发的困境：一封信经过list服务器转发，信封 IP 变了（SPF 失败），正文被加了页眉页脚（DKIM 签名失效），DMARC 就判成假货。ARC 相当于每一道中转都在信封背面签一行：「我是第 N 手转发，收到时前手的印章验证结果如下」。收件方看到完整的接力签名链，就能判断这封信是合法转发的，而不是伪造。
+
+### 一图总结
+
+| 机制 | 纸质信件类比 | 检查对象 | 回答的问题 |
+|---|---|---|---|
+| SPF | 授权邮车名单 | 信封 `MAIL FROM` + 连接 IP | 这辆车有权送这个域名的信吗？ |
+| DKIM | 防拆火漆印 | 签名头 + 部分正文 | 信被改过吗？是谁签的？ |
+| DMARC | 信封与署名必须同属一个域名 | `From:` 与 SPF/DKIM 对齐 | 署名和证据对得上吗？ |
+| ARC | 中转接力签名 | 转发链 | 转发导致的校验失败是可信的吗？ |
 
 UUMail README 还提到 DKIMv2（含后量子签名）等前沿能力。这提醒我们：邮件协议仍在演进，不是「古老而冻结」的技术。
 

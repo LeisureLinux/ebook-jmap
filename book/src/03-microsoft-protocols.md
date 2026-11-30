@@ -57,7 +57,7 @@ MAPI（Messaging Application Programming Interface）是 Outlook 与 Exchange �
 
 早期 Outlook 局域网模式直接使用 MAPI RPC 访问 Exchange 服务器。互联网时代，RPC over HTTP（Outlook Anywhere）把 RPC 包封装到 HTTPS 里。
 
-### 3.3.1 MAPI over HTTP
+### MAPI over HTTP
 
 MAPI over HTTP（[MS-OXCMAPIHTTP]）用 HTTP 请求承载 MAPI 操作，主要端点包括：
 
@@ -121,7 +121,7 @@ EWS 操作覆盖：
 
 EWS 的设计目标是「跨平台 API」，因此被大量第三方客户端与备份软件采用。Apple Mail 在 macOS 上多年也依赖 EWS 支持 Exchange 邮箱。
 
-### 3.4.1 EWS 在 Exchange Online 的退役
+### EWS 在 Exchange Online 的退役
 
 Microsoft 已宣布：
 
@@ -168,7 +168,7 @@ EAS（Exchange ActiveSync）是微软为移动设备设计的同步协议。UUMa
 
 EAS 是 iOS Mail 与企业 Exchange 同步的重要历史协议。Apple 文档显示 iOS/iPadOS 的 Exchange Online 集成使用 EAS 16.1；macOS 端历史上更多使用 EWS。
 
-### 3.5.1 14.1 与 16.1
+### 14.1 与 16.1
 
 - 14.1 对应 Exchange 2010 时代，仍被很多设备与服务器兼容；
 - 16.0/16.1 对应 Exchange 2013/2016 与 Exchange Online，增加更多日历、搜索、策略能力。

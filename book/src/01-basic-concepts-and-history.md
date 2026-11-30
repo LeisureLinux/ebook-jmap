@@ -85,7 +85,7 @@ RFC 5598 把这些角色规范化为：
 
 UUMail 这类单二进制邮件服务器之所以特殊，就在于它把这些角色（以及反垃圾、存储、Web 管理、Exchange 兼容层）都塞进了一个可执行文件里。
 
-### 1.1.1 一条典型的发送链
+### 一条典型的发送链
 
 ```text
 MUA（Thunderbird）
@@ -117,7 +117,7 @@ MRA / JMAP：IMAP、POP3、JMAP、EWS、ActiveSync
 
 很多配置错误，根源就是把这三种场景混为一谈。例如把 25 端口当作「客户端发信端口」，或者幻想用 465 端口直接向对方 MX 投递。
 
-### 1.1.2 信封与内容：两封「邮件」
+### 信封与内容：两封「邮件」
 
 SMTP 里有两个容易混淆的层次：
 
@@ -178,7 +178,7 @@ ARPANET 之后，SMTP 逐渐取代 UUCP。Unix 上最有影响力的实现是 **
 
 当个人电脑进入办公室和家庭，邮件不再只在小型机和终端之间流动。PC 通常不是 7×24 在线，也没有固定 IP 和 DNS 名称。于是出现了「服务器替你保管邮箱，PC 上去取」的模式。
 
-### 1.4.1 POP3 的年代
+### POP3 的年代
 
 POP3（Post Office Protocol v3，RFC 1939）的工作方式很朴素：
 
@@ -197,7 +197,7 @@ POP3 假设「一台 PC 就是你的邮箱终点」。这在当年很合理：�
 
 后来 POP3 有了 UIDL、TOP、STLS、SASL、APOP 等扩展，也支持 `RETR` 后不删除（`leave mail on server`），但它的基本模型没有改变。
 
-### 1.4.2 Outlook Express 与 Foxmail
+### Outlook Express 与 Foxmail
 
 Windows 95 时代的经典客户端包括：
 
@@ -281,15 +281,15 @@ Outlook 不只是 MUA，它还是：
 
 早期 Unix 邮件系统里，MTA、MDA、MRA 常在同一台机器。后来互联网规模扩大，这些角色被拆开、专业化。今天，UUMail、Stalwart、Mailcow、iRedMail、Zimbra 等又把它们重新整合：
 
-```text
-                  ┌──────────────────────────────────────┐
-   Internet ─────▶│ SMTP 25 / 587 / 465                  │
-                  │ JMAP / IMAP / POP3 / EWS / EAS / DAV   │
-                  │ 认证：OIDC / LDAP / SQL / Passkey      │
-                  │ 过滤：SPF/DKIM/DMARC/ARC/DNSBL/贝叶斯  │
-                  │ 存储：RocksDB / SQL / S3 / Redis       │
-                  └──────────────────────────────────────┘
-```
+| 层次 | 能力 | 对应协议 / 组件 |
+|---|---|---|
+| 接入层 | 邮件收发与协同 | SMTP 25/587/465；JMAP、IMAP、POP3；EWS、EAS、MAPI over HTTP；CalDAV、CardDAV、WebDAV |
+| 认证层 | 身份与授权 | OIDC、OAuth 2.0、LDAP、SQL、Passkey、2FA-TOTP |
+| 安全层 | 反垃圾与加密 | SPF、DKIM、DMARC、ARC、DNSBL、贝叶斯过滤、灰名单；OpenPGP、S/MIME |
+| 存储层 | 持久化与检索 | RocksDB（默认）、PostgreSQL、MySQL、SQLite、FoundationDB、S3、Redis；全文搜索 |
+| 运维层 | 管理与可观测 | Web 管理后台、ACME 证书、Prometheus / OpenTelemetry 指标 |
+
+Internet 侧的连接进入最上面的接入层，其余各层在同一进程内协作。
 
 这不是简单的复古，而是因为现代硬件与软件架构已经能在一个进程里安全、可靠地承担多个角色。UUMail 的 README 明确列出：单二进制、无需外部组件、默认 RocksDB，同时也支持 PostgreSQL/MySQL/SQLite/FoundationDB/S3/Redis；协议层同时覆盖 IETF 标准与微软生态。
 

@@ -2,7 +2,7 @@
 
 > 前面几章讲的是「邮件如何到达」。但一个企业邮件系统还要回答另一组问题：如何防钓鱼、防病毒、防数据泄露？如何管理邮件列表与营销邮件？如何做到「发出去的邮件即使被转发也不能再传播」？这些能力大多不属于 JMAP 协议本身，而是服务端产品或外围设备的职责。本章给出一张完整地图。
 
-## 9.1 为什么 JMAP 覆盖不了这些
+## 为什么 JMAP 覆盖不了这些
 
 JMAP 是一个**客户端与邮箱服务器之间的数据同步协议**。它擅长的是：
 
@@ -44,11 +44,11 @@ Internet
 
 商业安全网关通常放在最前面；DLP 与加密可能在网关上、MTA 上或客户端上；邮件列表与 EDM 是独立系统；权限管理贯穿内容生命周期。
 
-## 9.2 商业安全邮件网关（SEG）
+## 商业安全邮件网关（SEG）
 
 安全邮件网关（Secure Email Gateway，SEG）是企业邮件系统的「前门」。它位于 Internet 与内部邮件服务器之间，所有入站邮件先经过它过滤，出站邮件也可经它审查。
 
-### 9.2.1 Symantec Brightmail / Symantec Email Security
+### Symantec Brightmail / Symantec Email Security
 
 「Brightmail」是 Symantec 早年收购的反垃圾技术品牌（Brightmail AntiSpam），后来融入 Symantec 邮件安全产品线。今天（Broadcom 收购 Symantec 企业业务后）产品格局是：
 
@@ -68,7 +68,7 @@ SMG 的能力：
 
 历史上运维圈常说的「Brightmail 规则」「Brightmail 反垃圾引擎」，如今主要以 Messaging Gateway 的形式存在。
 
-### 9.2.2 Cisco IronPort → Cisco Secure Email Gateway
+### Cisco IronPort → Cisco Secure Email Gateway
 
 Cisco 2007 年收购 IronPort，IronPort Email Security Appliance（ESA）后来改名为 Cisco Email Security Appliance，现在叫 **Cisco Secure Email Gateway**。名字几经变化，但内核仍是 AsyncOS。
 
@@ -89,7 +89,7 @@ Cisco Secure Email Gateway 的能力：
 
 IronPort 品牌虽已退役，但许多企业里还在跑旧设备，「IronPort 规则」「AsyncOS」这些词至今仍在运维口语中。
 
-### 9.2.3 其它商业与开源 SEG
+### 其它商业与开源 SEG
 
 | 类别 | 代表 |
 |---|---|
@@ -100,7 +100,7 @@ IronPort 品牌虽已退役，但许多企业里还在跑旧设备，「IronPort
 
 UUMail 这类方案把传统 SEG 的许多基础能力内置到邮件服务器里，适合中小企业；大型企业在合规与高级威胁防护上往往仍会外加商业 SEG。
 
-## 9.3 EDM 与邮件列表
+## EDM 与邮件列表
 
 「发邮件」有两种截然不同的业务形态：
 
@@ -109,7 +109,7 @@ UUMail 这类方案把传统 SEG 的许多基础能力内置到邮件服务器�
 
 第 5 章讲的 Cloudflare/Resend/阿里云/腾讯云既发事务邮件也支持批量，但 EDM 领域还有专门的产品。
 
-### 9.3.1 Mailchimp
+### Mailchimp
 
 Mailchimp 是典型的 EDM/营销自动化平台：
 
@@ -125,7 +125,7 @@ Mailchimp 是典型的 EDM/营销自动化平台：
 
 其它同类：SendGrid Marketing Campaigns、Mailerlite、HubSpot、Constant Contact；国内有网易云信、腾讯企鹅邮、SendCloud、极光推送邮件等。
 
-### 9.3.2 Mailman：经典邮件列表
+### Mailman：经典邮件列表
 
 Mailman 是 GNU 的邮件列表管理软件，与 EDM 平台气质完全不同：
 
@@ -150,7 +150,7 @@ Mailman 3 是当前主线版本（Python 3 重写）。开源社区、技术邮�
 
 UUMail README 提到支持「邮件列表」和别名、子地址、catch-all 地址，但作为通用邮件服务器，它提供的是列表投递基础，而不是 Mailman 那样的订阅/退订/归档全生命周期管理。两者可组合：UUMail 作 MTA，Mailman 作列表管理器。
 
-### 9.3.3 反垃圾与列表卫生
+### 反垃圾与列表卫生
 
 无论 EDM 还是邮件列表，都逃不开：
 
@@ -162,11 +162,11 @@ UUMail README 提到支持「邮件列表」和别名、子地址、catch-all �
 - IP 与域名预热；
 - 与商业 SEG 的信誉联动。
 
-## 9.4 DLP：数据防泄露如何工作
+## DLP：数据防泄露如何工作
 
 DLP（Data Loss Prevention，数据防泄露）的目标：防止敏感数据通过邮件等通道外泄。
 
-### 9.4.1 DLP 的三个位置
+### DLP 的三个位置
 
 | 位置 | 名称 | 检查对象 | 代表产品 |
 |---|---|---|---|
@@ -176,7 +176,7 @@ DLP（Data Loss Prevention，数据防泄露）的目标：防止敏感数据通
 
 邮件 DLP 通常部署在**出站路径**（MTA 之后、网关上，或 Purview 的 DLP 策略里）。
 
-### 9.4.2 检测技术
+### 检测技术
 
 DLP 判定「敏感」的手段从粗到细：
 
@@ -187,7 +187,7 @@ DLP 判定「敏感」的手段从粗到细：
 5. **元数据与上下文**：发件人部门、收件人域、附件类型、大小；
 6. **精确数据匹配（EDM）**：对数据库记录做哈希匹配（如客户名单）。
 
-### 9.4.3 策略动作
+### 策略动作
 
 匹配到策略后，DLP 可执行：
 
@@ -198,7 +198,7 @@ DLP 判定「敏感」的手段从粗到细：
 - **Justify**：要求用户填写业务理由；
 - **Alert / Audit**：只告警与记录。
 
-### 9.4.4 与邮件服务器对接
+### 与邮件服务器对接
 
 邮件 DLP 的对接点：
 
@@ -213,14 +213,14 @@ DLP 判定「敏感」的手段从粗到细：
 
 UUMail README 提到「细粒度配置规则、Sieve 脚本、MTA 钩子和 milter 集成实现入站限流与过滤」，以及「信封改写与邮件内容修改」——这些能力可以承载 DLP 的对接点。但对于完整 DLP，仍然需要外部策略引擎与分类器。
 
-## 9.5 与防病毒产品对接
+## 与防病毒产品对接
 
 邮件防病毒有两层：
 
 1. **网关层**：在邮件进入邮箱前扫描附件；
 2. **投递后**：邮箱服务器或端点再次扫描，防止漏网。
 
-### 9.5.1 扫描管道
+### 扫描管道
 
 ```
 入站 SMTP → 网关 AV 扫描 → MTA → milter/AV 钩子 → MDA → 邮箱
@@ -239,7 +239,7 @@ UUMail README 提到「细粒度配置规则、Sieve 脚本、MTA 钩子和 milt
 | 沙箱联动 | 可疑附件提交到沙箱做行为分析 | Cisco AMP、Symantec Content Analysis |
 | API | 调用云 AV 引擎 | 厂商 SDK |
 
-### 9.5.2 UUMail 的位置
+### UUMail 的位置
 
 UUMail README 没有列出内置 ClamAV，但提供了：
 
@@ -256,7 +256,7 @@ Internet → UUMail（过滤/规则）→ milter → ClamAV → 邮箱
 
 商业产品则把 AV、沙箱、URL 重写、DLP 打包在同一个 SEG 里。
 
-### 9.5.3  Virus 扫描的工程要点
+### Virus 扫描的工程要点
 
 - 大附件与超时处理；
 - 加密/压缩文档的扫描策略；
@@ -266,11 +266,11 @@ Internet → UUMail（过滤/规则）→ milter → ClamAV → 邮箱
 - 沙箱与 AV 的情报联动；
 - 扫描失败时的 fail-open / fail-closed 策略。
 
-## 9.6 Rights Management：权限管理如何工作
+## Rights Management：权限管理如何工作
 
 IRM/RMS（Information Rights Management / Rights Management Service）解决的不是「传输加密」，而是**内容级别的持续保护**：邮件发出去后，即使收件人转发、复制、保存，权限依然生效。
 
-### 9.6.1 核心思想
+### 核心思想
 
 传统 PGP/S-MIME 保护的是「传输内容的保密性与完整性」，一旦收件人解密，内容就完全失控。IRM 则把**使用策略与内容绑定**：
 
@@ -282,7 +282,7 @@ IRM/RMS（Information Rights Management / Rights Management Service）解决的�
 
 策略随内容走，而不是随存储位置走。
 
-### 9.6.2 微软体系
+### 微软体系
 
 | 组件 | 说明 |
 |---|---|
@@ -303,7 +303,7 @@ IRM/RMS（Information Rights Management / Rights Management Service）解决的�
 
 Exchange 的 **Prelicense Agent** 会预先为受保护邮件附加使用许可证，支持离线查看与 OWA 查看。
 
-### 9.6.3 与 JMAP 的关系
+### 与 JMAP 的关系
 
 JMAP 本身不定义 IRM/RMS。如果一封邮件是 IRM 保护的：
 
@@ -313,14 +313,14 @@ JMAP 本身不定义 IRM/RMS。如果一封邮件是 IRM 保护的：
 
 UUMail README 列出了 OpenPGP / S/MIME 加密、静态加密、加密网关（为远程收件人加密外发邮件）、邮件头保护（RFC 9788）。这些是**传输与存储加密**，与 IRM 的**持续使用控制**是互补关系，不是同一件事。
 
-### 9.6.4 其它权限体系
+### 其它权限体系
 
 - **PGP / S/MIME**：端到端加密，密钥掌握在用户手里，权限由收件人自己控制；
 - **企业 DRM**：文档级权限，常与 AD/IdP 绑定；
 - **IRM 模板**：「仅内部」「禁止转发」「机密—7 天过期」等预定义策略；
 - **敏感度标签（Sensitivity Labels）**：Purview 中给内容打标签并自动应用加密。
 
-## 9.7 归档、审计与 eDiscovery
+## 归档、审计与 eDiscovery
 
 企业还有一类「不显眼但必须」的能力：把邮件长期保存、可检索、可作为法律证据。
 
@@ -334,7 +334,7 @@ UUMail README 列出了 OpenPGP / S/MIME 加密、静态加密、加密网关（
 
 Exchange Online 有 In-Place Hold / eDiscovery；开源侧有 Mailcow、iRedMail 配合归档方案，或专门的归档产品。UUMail README 提到 Prometheus/OpenTelemetry 指标、Webhook 与日志追踪，可与 SIEM 对接，但完整的 eDiscovery 通常仍需专业产品。
 
-## 9.8 把能力映射到 UUMail 的现有与缺失
+## 把能力映射到 UUMail 的现有与缺失
 
 | 能力 | UUMail README 中的现状 | 补齐方式 |
 |---|---|---|
@@ -350,7 +350,7 @@ Exchange Online 有 In-Place Hold / eDiscovery；开源侧有 Mailcow、iRedMail
 
 这张表说明：**现代邮件服务器不是靠一个协议打天下，而是协议 + 安全 + 合规 + 运营能力的组合**。JMAP 负责「怎么说」，这些企业能力负责「说什么、给谁说、说了算不算数」。
 
-## 9.9 小结
+## 小结
 
 - SEG（Symantec Messaging Gateway / Cisco Secure Email Gateway 等）是企业邮件的第一道防线；
 - EDM（Mailchimp）与邮件列表（Mailman）服务不同业务形态，别混用；

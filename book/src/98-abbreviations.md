@@ -2,7 +2,7 @@
 
 > 本附录按字母顺序汇总全书出现的缩略语。同一术语可能有多个中文译法，这里采用工程实践中最常见的说法。
 
-## A–C
+## A–C {.unnumbered}
 
 | 缩写 | 全称 | 中文/说明 |
 |---|---|---|
@@ -30,7 +30,7 @@
 | CRM | Customer Relationship Management | 客户关系管理 |
 | DAV | Distributed Authoring and Versioning | 分布式创作与版本控制 |
 
-## D–F
+## D–F {.unnumbered}
 
 | 缩写 | 全称 | 中文/说明 |
 |---|---|---|
@@ -52,7 +52,7 @@
 | FIDO2 | Fast IDentity Online 2 | 无密码认证标准 |
 | FOSS | Free and Open Source Software | 自由开源软件 |
 
-## G–I
+## G–I {.unnumbered}
 
 | 缩写 | 全称 | 中文/说明 |
 |---|---|---|
@@ -78,7 +78,7 @@
 | ISP | Internet Service Provider | 互联网服务提供商 |
 | ISPDB | ISP Database | Mozilla 自动配置数据库 |
 
-## J–M
+## J–M {.unnumbered}
 
 | 缩写 | 全称 | 中文/说明 |
 |---|---|---|
@@ -100,7 +100,7 @@
 | MUA | Mail User Agent | 邮件用户代理 |
 | MX | Mail Exchange | DNS 邮件交换记录 |
 
-## N–R
+## N–R {.unnumbered}
 
 | 缩写 | 全称 | 中文/说明 |
 |---|---|---|
@@ -121,7 +121,7 @@
 | rDNS | reverse DNS | 反向 DNS |
 | RTT | Round-Trip Time | 往返时延 |
 
-## S–Z
+## S–Z {.unnumbered}
 
 | 缩写 | 全称 | 中文/说明 |
 |---|---|---|
@@ -156,7 +156,7 @@
 | WebAuthn | Web Authentication | Web 无密码认证标准 |
 | XOAUTH2 | OAuth 2.0 for IMAP/SMTP | 邮件客户端 OAuth 机制 |
 
-## 端口速查
+## 端口速查 {.unnumbered}
 
 | 端口 | 协议 | 用途 |
 |---:|---|---|

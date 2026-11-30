@@ -13,7 +13,7 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 格式 | 入口 |
 |---|---|
 | 🌐 HTML 在线版 | <https://leisurelinux.github.io/ebook-jmap/> |
-| 📄 PDF | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/jmap.pdf) |
+| 📄 PDF | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v0.7.1).pdf) |
 | 📱 ePub | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/jmap.epub) |
 
 ---
@@ -111,7 +111,7 @@ rsvg-convert -w 1200 -h 1600 cover.svg -o cover.png
 pandoc --pdf-engine=xelatex --metadata-file=metadata.yml \
   --include-in-header=theme/latex-header.tex \
   --toc --toc-depth=3 --number-sections --from=markdown+smart+footnotes+raw_attribute \
-  --resource-path=src src/*.md -o ../jmap.pdf
+  --resource-path=src src/*.md -o "../JMAP邮件协议介绍（v0.7.1).pdf"
 
 pandoc --to=epub3 --metadata-file=metadata.yml --css=theme/epub.css \
   --toc --toc-depth=3 --number-sections --from=markdown+smart+footnotes+raw_attribute \

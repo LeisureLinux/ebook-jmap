@@ -17,7 +17,7 @@ Apple Mail（macOS 邮件）与 iOS Mail 是地球上最广泛使用的邮件客
 - S/MIME；
 - PACC 自动配置（Apple 生态中的新型自动发现规范）。
 
-### 4.1.1 macOS：从 EWS 到 Graph
+### macOS：从 EWS 到 Graph
 
 Apple 2026 年的部署文档写明：
 
@@ -33,7 +33,7 @@ f8d98a96-0999-43f5-8af3-69971c7bb423
 
 这个细节非常有代表性：一个看似简单的「在 macOS 系统设置里添加 Exchange 账号」，背后涉及微软的 EWS 退役计划、App ID 白名单、OAuth 授权与 Apple 自己的迁移节奏。
 
-### 4.1.2 iOS：EAS 与「直接推送」
+### iOS：EAS 与「直接推送」
 
 iOS Mail 对 Exchange 主要使用 EAS 16.1。EAS 的 Direct Push 让新邮件、日历与联系人能几乎实时到达设备，同时配合设备策略（密码策略、远程擦除）。
 
@@ -46,7 +46,7 @@ iOS Mail 对 Exchange 主要使用 EAS 16.1。EAS 的 Direct Push 让新邮件�
 
 这与过去手动填写服务器地址、端口、SSL 选项的体验完全不同。
 
-### 4.1.3 iCloud Mail：封闭生态里的标准协议
+### iCloud Mail：封闭生态里的标准协议
 
 iCloud Mail 对外提供：
 
@@ -71,7 +71,7 @@ Android 的邮件体验非常多样：
 - **K-9 Mail / Thunderbird for Android**：开源客户端，支持 IMAP/POP3、OpenPGP，后来成为 Thunderbird 移动版基础；
 - **FairEmail**：隐私导向，支持 IMAP/POP3、autoconfig。
 
-### 4.2.1 Gmail 与推送
+### Gmail 与推送
 
 Gmail 的「即时推送」并不依赖标准 IMAP IDLE，而是 Google 自有推送通道。第三方客户端通过 IMAP 访问 Gmail 时，体验往往不如 Gmail 官方 App：
 
@@ -82,7 +82,7 @@ Gmail 的「即时推送」并不依赖标准 IMAP IDLE，而是 Google 自有�
 
 这说明一个重要事实：**标准协议定义了互操作底座，但最好的用户体验常常由厂商协议与推送平台提供**。JMAP 试图用标准化的 push 与统一数据模型缩小这个差距。
 
-### 4.2.2 中国安卓客户端生态
+### 中国安卓客户端生态
 
 在中国市场，Foxmail、QQ 邮箱、网易邮箱大师等客户端承载了大量用户。它们的共同特点：
 

@@ -298,7 +298,7 @@ JMAP 允许在一个请求里 chaining：
 
 RFC 8620 定义了通用方法模式，RFC 8621 把它们应用到 Email、Mailbox 等数据类型：
 
-### 7.7.1 `/get`
+### `/get`
 
 返回指定 Id 的对象：
 
@@ -313,7 +313,7 @@ RFC 8620 定义了通用方法模式，RFC 8621 把它们应用到 Email、Mailb
 
 响应包含 `list`、`notFound`、`state`。
 
-### 7.7.2 `/changes`
+### `/changes`
 
 增量同步核心：
 
@@ -343,7 +343,7 @@ RFC 8620 定义了通用方法模式，RFC 8621 把它们应用到 Email、Mailb
 
 这是 JMAP 相对 IMAP 的关键优势：客户端缓存 state，只取差异，而不是反复枚举邮箱。
 
-### 7.7.3 `/set`
+### `/set`
 
 创建、更新、删除对象：
 
@@ -359,7 +359,7 @@ RFC 8620 定义了通用方法模式，RFC 8621 把它们应用到 Email、Mailb
 
 响应分为 `created`、`updated`、`destroyed`、`notCreated`、`notUpdated`、`notDestroyed`。每个错误带 `type` 与描述，例如 `invalidPatch`、`stateMismatch`、`overQuota`。
 
-### 7.7.4 `/query` 与 `/queryChanges`
+### `/query` 与 `/queryChanges`
 
 `/query` 返回匹配过滤与排序条件的 Id 列表：
 
@@ -380,11 +380,11 @@ RFC 8620 定义了通用方法模式，RFC 8621 把它们应用到 Email、Mailb
 
 `/queryChanges` 返回相对于旧 state 的 Id 增减，避免全量重排。
 
-### 7.7.5 `/copy`
+### `/copy`
 
 跨账户复制对象（如把邮件从共享账户复制到个人账户）。
 
-### 7.7.6 `Blob/copy`
+### `Blob/copy`
 
 在账户间复制二进制对象。
 
@@ -420,7 +420,7 @@ RFC 8621 定义了以下主要数据类型：
 | EmailSubmission | 提交发送请求 |
 | VacationResponse | 自动回复设置 |
 
-### 7.9.1 Mailbox
+### Mailbox
 
 Mailbox 不是简单的名字：
 
@@ -452,7 +452,7 @@ Mailbox 不是简单的名字：
 
 `role` 是特殊用途标识：`inbox`、`sent`、`drafts`、`trash`、`junk`、`archive`、`flagged`。这比 IMAP 的 `SPECIAL-USE` 更统一。
 
-### 7.9.2 Email 与多邮箱归属
+### Email 与多邮箱归属
 
 JMAP 中 Email 的 Id 在邮箱间移动时不变，且可同时属于多个 Mailbox（`mailboxIds` 是 Id→boolean 映射）。这使「标签」模型成为一等公民，而不是 Gmail 私有扩展。
 
@@ -481,7 +481,7 @@ JMAP 中 Email 的 Id 在邮箱间移动时不变，且可同时属于多个 Mai
 - `$important`；
 - `$deleted`。
 
-### 7.9.3 正文与附件
+### 正文与附件
 
 JMAP 把 MIME 结构拆解为 JSON 描述的 `bodyStructure`：
 
@@ -504,7 +504,7 @@ JMAP 把 MIME 结构拆解为 JSON 描述的 `bodyStructure`：
 
 客户端通过 `Email/get` 的 `bodyProperties` 请求正文元信息，再通过 `downloadUrl` 下载 blob，或在请求中直接取 `bodyValues.value`。
 
-### 7.9.4 发送邮件：EmailSubmission
+### 发送邮件：EmailSubmission
 
 JMAP 发信分两步：
 
@@ -544,7 +544,7 @@ JMAP 发信分两步：
 
 服务器随后创建 `EmailDelivery` 对象记录投递状态。UUMail 的 SMTP 队列、DKIM 签名、DMARC 检查与重试机制在 JMAP 后端执行。
 
-### 7.9.5 Identity 与 VacationResponse
+### Identity 与 VacationResponse
 
 - `Identity`：用户的发件身份（姓名、地址、回复地址、HTML 签名、BCC）；
 - `VacationResponse`：自动回复（启用、起止时间、主题、文本/HTML）。
@@ -555,7 +555,7 @@ JMAP 发信分两步：
 
 JMAP 提供三种推送机制。
 
-### 7.10.1 Server-Sent Events（RFC 8620）
+### Server-Sent Events（RFC 8620）
 
 客户端连接 Session 中的 `eventSourceUrl`：
 
@@ -577,7 +577,7 @@ data: {}
 
 客户端收到 state 变化后，对变化的每类数据调用 `/changes` 拉取差异。
 
-### 7.10.2 WebSocket（RFC 8887）
+### WebSocket（RFC 8887）
 
 Session 中声明：
 
@@ -597,7 +597,7 @@ WebSocket 绑定的好处：
 
 UUMail README 明确列出 WebSocket（RFC 8887）支持。
 
-### 7.10.3 PushSubscription
+### PushSubscription
 
 适合客户端不在线的场景：
 

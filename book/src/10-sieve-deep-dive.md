@@ -2,7 +2,7 @@
 
 > Sieve 是邮件系统里最容易被低估的组件。它决定了「邮件到达后发生什么」——归档、打标、转发、自动回复、拒收。本章展开 Sieve 语言、扩展体系、管理协议 ManageSieve 与 JMAP Sieve（RFC 9661），并给出 RFC 清单。
 
-## 10.1 Sieve 是什么
+## Sieve 是什么
 
 Sieve（RFC 5228，2008）是一种**在最终投递时过滤邮件的语言**。RFC 摘要特别强调它的设计约束：
 
@@ -21,7 +21,7 @@ Sieve 工作在数据投递路径上：
 
 它与 MTA 阶段的过滤（SPF/DKIM/反垃圾）互补：MTA 决定「要不要收」，Sieve 决定「收了之后放哪、怎么办」。
 
-## 10.2 一个最小脚本
+## 一个最小脚本
 
 ```sieve
 require ["fileinto", "imap4flags"];
@@ -50,7 +50,7 @@ elsif header :contains "subject" ["广告", "ADV"] {
 - 动作：`keep`、`fileinto`、`redirect`、`discard`、`reject`、`ereject`、`stop`、`vacation`；
 - **implicit keep（隐式保留）**：如果脚本结束时没有任何动作取消它，邮件自动进入收件箱。这是 Sieve 最容易踩的坑——写了 `fileinto` 后若不加 `stop`，邮件可能既归档又留在收件箱。
 
-## 10.3 核心扩展与 RFC
+## 核心扩展与 RFC
 
 基础 RFC 5228 只定义了最小能力。真正好用的功能来自扩展（IANA 有专门注册表：<https://www.iana.org/assignments/sieve-extensions>）。
 
@@ -93,7 +93,7 @@ elsif header :contains "subject" ["广告", "ADV"] {
 
 > 语法检查（check script）不是单独的 Sieve 扩展，而是由 ManageSieve 的 `CHECKSCRIPT` 命令或 JMAP Sieve 的验证能力提供。
 
-### 10.3.1 UUMail 的 Sieve 支持
+### UUMail 的 Sieve 支持
 
 UUMail README 明确说支持**所有已注册的 Sieve 扩展**，同时通过 ManageSieve 与 JMAP Sieve 管理脚本。CHANGELOG 里还能看到细节打磨：
 
@@ -107,7 +107,7 @@ UUMail README 明确说支持**所有已注册的 Sieve 扩展**，同时通过 
 
 这些细节说明 Sieve 不是「写几条规则」那么简单，扩展之间的交互（如 `fileinto` 与 implicit keep 的取消关系、`vacation` 与 `reject` 互斥）需要服务端精确实现。
 
-## 10.4 ManageSieve：远程管理脚本
+## ManageSieve：远程管理脚本
 
 ManageSieve（RFC 5804）是一个专用协议，通常运行在 **4190 端口**：
 
@@ -132,7 +132,7 @@ C: LISTSCRIPTS
 
 ManageSieve 的问题是它又是一个专有端口、专有协议，与 Web/移动端不友好。JMAP Sieve 就是来解决这个问题的。
 
-## 10.5 JMAP Sieve（RFC 9661）
+## JMAP Sieve（RFC 9661）
 
 RFC 9661（2024 年 9 月，作者 Ken Murchison / Fastmail）定义了 `SieveScript` 数据类型，让客户端用 JMAP 管理脚本：
 
@@ -159,7 +159,7 @@ RFC 9661（2024 年 9 月，作者 Ken Murchison / Fastmail）定义了 `SieveSc
 
 它不改变 Sieve 脚本本身的语法——脚本仍按 RFC 5228 及扩展编写——只是把「管理脚本」这件事变成标准 JSON API。UUMail 同时提供 ManageSieve（老客户端）和 JMAP Sieve（新客户端/Web 管理）。
 
-## 10.6 Sieve 的典型用途
+## Sieve 的典型用途
 
 | 场景 | 实现 |
 |---|---|
@@ -172,7 +172,7 @@ RFC 9661（2024 年 9 月，作者 Ken Murchison / Fastmail）定义了 `SieveSc
 | 安全自动化 | 配合 DLP/AV：检测到敏感内容时隔离并通知 |
 | 子地址路由 | `subaddress`：`shop+amazon@domain` 自动归类 |
 
-## 10.7 Sieve 与其它规则体系的关系
+## Sieve 与其它规则体系的关系
 
 - **Outlook 规则**：客户端/服务器端规则，Exchange 里存为 `x:MailRule`（UUMail 把 Outlook 与 EWS 规则存为 `x:MailRule`，并与 Sieve 协同）；
 - **Gmail 过滤器**：Google 私有体系；
@@ -182,7 +182,7 @@ RFC 9661（2024 年 9 月，作者 Ken Murchison / Fastmail）定义了 `SieveSc
 
 UUMail 的实现里，服务器把 `x:MailRule` 规则与 vacation 响应**编译成一份只读的 `managed` Sieve 脚本**——这体现了 Sieve 作为「规则执行层」的枢纽地位：上层可以是 JMAP 对象、Outlook 规则或 WebUI 配置，底层统一落到 Sieve。
 
-## 10.8 小结
+## 小结
 
 - Sieve 是投递阶段的声明式过滤语言，基础规范 RFC 5228；
 - 扩展体系庞大，IANA 注册表是权威来源；

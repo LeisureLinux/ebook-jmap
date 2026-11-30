@@ -2,7 +2,7 @@
 
 > 本附录列出本书写作时使用与推荐的材料。链接以官方规范与项目文档为主，按主题分组。
 
-## B.1 项目与背景
+## B.1 项目与背景 {.unnumbered}
 
 - UUMail-Server README（本书贯穿案例）：<https://github.com/LeisureLinux/UUMail-Server#readme>
 - UUMail Fork 说明与许可分析：<https://github.com/LeisureLinux/UUMail-Server/blob/main/UUMAIL-LICENSE-AND-FORK.md>
@@ -10,9 +10,9 @@
 - 上游 Stalwart：<https://github.com/stalwartlabs/stalwart>
 - 姊妹篇《邮件系统纵深加固》：<https://github.com/LeisureLinux/ebook-email-hardening>
 
-## B.2 RFC 与 IETF 标准
+## B.2 RFC 与 IETF 标准 {.unnumbered}
 
-### 基础邮件
+### 基础邮件 {.unnumbered}
 
 - RFC 5321 — Simple Mail Transfer Protocol：<https://www.rfc-editor.org/rfc/rfc5321>
 - RFC 5322 — Internet Message Format：<https://www.rfc-editor.org/rfc/rfc5322>
@@ -20,7 +20,7 @@
 - RFC 6409 — Message Submission for Mail：<https://www.rfc-editor.org/rfc/rfc6409>
 - RFC 8314 — Cleartext Considered Obsolete（Implicit TLS）：<https://www.rfc-editor.org/rfc/rfc8314>
 
-### POP3 / IMAP
+### POP3 / IMAP {.unnumbered}
 
 - RFC 1939 — POP3：<https://www.rfc-editor.org/rfc/rfc1939>
 - RFC 2449 — POP3 Extension Mechanism：<https://www.rfc-editor.org/rfc/rfc2449>
@@ -30,7 +30,7 @@
 - RFC 9051 — IMAP4rev2：<https://www.rfc-editor.org/rfc/rfc9051>
 - RFC 7162 — CONDSTORE/QRESYNC：<https://www.rfc-editor.org/rfc/rfc7162>
 
-### 身份与传输安全
+### 身份与传输安全 {.unnumbered}
 
 - RFC 7208 — SPF：<https://www.rfc-editor.org/rfc/rfc7208>
 - RFC 6376 — DKIM：<https://www.rfc-editor.org/rfc/rfc6376>
@@ -40,7 +40,7 @@
 - RFC 8460 — SMTP TLS Reporting：<https://www.rfc-editor.org/rfc/rfc8460>
 - RFC 8461 — MTA-STS：<https://www.rfc-editor.org/rfc/rfc8461>
 
-### JMAP 核心与扩展
+### JMAP 核心与扩展 {.unnumbered}
 
 - RFC 8620 — JMAP Core：<https://www.rfc-editor.org/rfc/rfc8620>
 - RFC 8621 — JMAP for Mail：<https://www.rfc-editor.org/rfc/rfc8621>
@@ -55,7 +55,7 @@
 - RFC 9670 — JMAP Sharing：<https://www.rfc-editor.org/rfc/rfc9670>
 - RFC 9749 — VAPID for JMAP Push：<https://www.rfc-editor.org/rfc/rfc9749>
 
-### 协同与自动配置
+### 协同与自动配置 {.unnumbered}
 
 - RFC 4791 — CalDAV：<https://www.rfc-editor.org/rfc/rfc4791>
 - RFC 6638 — CalDAV Scheduling：<https://www.rfc-editor.org/rfc/rfc6638>
@@ -71,7 +71,7 @@
 - RFC 6570 — URI Template：<https://www.rfc-editor.org/rfc/rfc6570>
 - draft-ietf-mailmaint-autoconfig：<https://datatracker.ietf.org/doc/draft-ietf-mailmaint-autoconfig/>
 
-## B.3 JMAP 在线资源
+## B.3 JMAP 在线资源 {.unnumbered}
 
 - jmap.io 规范索引：<https://jmap.io/spec>
 - JMAP Crash Course：<https://jmap.io/crash-course>
@@ -79,7 +79,7 @@
 - Stalwart JMAP 文档：<https://stalw.art/docs/email/jmap/>
 - Stalwart Push 文档：<https://stalw.art/docs/email/jmap/push>
 
-## B.4 微软 Exchange 材料
+## B.4 微软 Exchange 材料 {.unnumbered}
 
 - MAPI over HTTP in Exchange Server：<https://learn.microsoft.com/en-us/exchange/clients/mapi-over-http/mapi-over-http>
 - [MS-OXCMAPIHTTP] 规范：<https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxcmapihttp/>
@@ -91,7 +91,7 @@
 - Migrate EWS apps to Microsoft Graph：<https://learn.microsoft.com/en-us/graph/migrate-exchange-web-services-overview>
 - Exchange Online EWS, Your Time is Almost Up：<https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361>
 
-## B.5 苹果与安卓生态
+## B.5 苹果与安卓生态 {.unnumbered}
 
 - Integrate Apple devices with Microsoft Exchange：<https://support.apple.com/guide/deployment/integrate-with-microsoft-exchange-dep158966b23/web>
 - If you can no longer sign in with a Microsoft Exchange account on macOS：<https://support.apple.com/en-us/149092>
@@ -99,7 +99,7 @@
 - MozillaWiki Thunderbird Autoconfiguration：<https://wiki.mozilla.org/Thunderbird:Autoconfiguration:ConfigFileFormat>
 - K-9 Mail：<https://github.com/k9mail/k-9>
 
-## B.6 云发信与端口策略
+## B.6 云发信与端口策略 {.unnumbered}
 
 - Cloudflare Email Service：<https://developers.cloudflare.com/email-service/>
 - Cloudflare SMTP 端点：<https://developers.cloudflare.com/email-service/api/send-emails/smtp/>
@@ -112,7 +112,7 @@
 - 腾讯云使用 465 端口发送邮件：<https://cloud.tencent.com/document/product/213/106640>
 - 腾讯云邮件推送 SMTP 服务地址：<https://cloud.tencent.com/document/product/1288/65750>
 
-## B.7 企业安全、EDM 与权限管理
+## B.7 企业安全、EDM 与权限管理 {.unnumbered}
 
 - Broadcom Symantec Email Security：<https://www.broadcom.com/products/cybersecurity/email>
 - Symantec Messaging Gateway：<https://www.broadcom.com/products/cybersecurity/email/gateway>
@@ -126,7 +126,15 @@
 - ClamAV：<https://www.clamav.net/>
 - Amavisd-new：<https://www.ijs.si/software/amavisd/>
 
-## B.9 Sieve、Fastmail 与 Stalwart
+## B.8 延伸阅读 {.unnumbered}
+
+- 《Email System Architecture》（RFC 5598）
+- Fastmail 博客关于 JMAP 的设计文章
+- Stalwart 文档：<https://stalw.art/docs/>
+- Postfix / Dovecot 官方文档（传统 MTA/MRA 参考）
+- IANA 注册表：<https://www.iana.org/assignments/>
+
+## B.9 Sieve、Fastmail 与 Stalwart {.unnumbered}
 
 - RFC 5228 — Sieve 基础语言：<https://www.rfc-editor.org/rfc/rfc5228>
 - RFC 5804 — ManageSieve：<https://www.rfc-editor.org/rfc/rfc5804>
@@ -141,7 +149,7 @@
 - Evolution EWS OAuth2 配置说明：<https://gitlab.gnome.org/GNOME/evolution/-/wikis/EWS-OAuth2>
 - Red Hat：以 AD 作为 SSSD 身份提供者：<https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/windows_integration_guide/sssd-ad>
 
-## B.10 产品名录参考（Wikipedia）
+## B.10 产品名录参考（Wikipedia） {.unnumbered}
 
 - <https://en.wikipedia.org/wiki/Email_client>
 - <https://en.wikipedia.org/wiki/Mail_transfer_agent>
@@ -162,7 +170,7 @@
 - 奇安信邮件威胁感知系统：<https://www.qianxin.com/product/detail/pid/441>
 - 天融信产品中心：<https://www.topsec.com.cn/productx.html>
 
-## B.11 Debian 邮件软件包
+## B.11 Debian 邮件软件包 {.unnumbered}
 
 - Debian Package Tracker（可按包名查上游版本与维护状态）：<https://tracker.debian.org/>
 - Exim 官方文档：<https://www.exim.org/docs.html>
@@ -173,7 +181,7 @@
 - notmuch：<https://notmuchmail.org/>
 - public-inbox：<https://public-inbox.org/>
 
-## B.12 反垃圾邮件机制
+## B.12 反垃圾邮件机制 {.unnumbered}
 
 - Rspamd 官方文档：<https://docs.rspamd.com/>
 - Rspamd 架构：<https://docs.rspamd.com/developers/architecture>
@@ -181,11 +189,3 @@
 - Rspamd Reputation 模块：<https://docs.rspamd.com/modules/reputation>
 - Rspamd Greylisting 模块：<https://docs.rspamd.com/modules/greylisting>
 - Rspamd Rate limiting 模块：<https://docs.rspamd.com/modules/ratelimit>
-
-## B.8 延伸阅读
-
-- 《Email System Architecture》（RFC 5598）
-- Fastmail 博客关于 JMAP 的设计文章
-- Stalwart 文档：<https://stalw.art/docs/>
-- Postfix / Dovecot 官方文档（传统 MTA/MRA 参考）
-- IANA 注册表：<https://www.iana.org/assignments/>

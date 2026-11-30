@@ -150,47 +150,6 @@ RFC（Request for Comments）是 IETF 的标准文档系列。编号只是发布
 | RFC 8291 | Web Push Encryption | Web Push 负载加密 |
 | W3C WebAuthn | Passkey | UUMail README 提及的 WebAuthn 无密码登录 |
 
-## UUMail README 中出现的 RFC 速查
-
-下表按 UUMail README 的原文列举，便于对照：
-
-| 编号 | UUMail README 中的用途 |
-|---|---|
-| RFC 8621 | 邮件 JMAP |
-| RFC 9661 | Sieve 脚本 JMAP |
-| RFC 8887 | WebSocket |
-| RFC 9404 | Blob 管理 |
-| RFC 9425 | 配额 |
-| RFC 3501 | IMAP4rev1 |
-| RFC 9051 | IMAP4rev2 |
-| RFC 5804 | ManageSieve |
-| RFC 1939 | POP3 |
-| RFC 2595 | STLS |
-| RFC 5034 | SASL |
-| RFC 2449 | POP3 扩展 |
-| RFC 7489 | DMARC |
-| RFC 6376 | DKIMv1 |
-| RFC 7208 | SPF |
-| RFC 8617 | ARC |
-| RFC 6698 | DANE |
-| RFC 8461 | MTA-STS |
-| RFC 8460 | SMTP TLS 报告 |
-| RFC 4791 | CalDAV |
-| RFC 6638 | CalDAV 日程安排 |
-| RFC 6352 | CardDAV |
-| RFC 4918 | WebDAV |
-| RFC 3744 | WebDAV ACL |
-| RFC 9670 | JMAP 共享 |
-| RFC 9610 | 通讯录 JMAP |
-| RFC 8555 | ACME |
-| RFC 8098 | MDN |
-| RFC 9007 | JMAP MDN |
-| RFC 7953 | VAVAILABILITY / 日历可用性 |
-| RFC 9980 | OpenPGP 后量子 |
-| RFC 9936 | S/MIME 后量子 |
-| RFC 9580 | OpenPGP v4/v6 密钥与算法 |
-| RFC 9788 | 邮件头保护 |
-
 ## 如何持续跟进
 
 - **IETF Datatracker**：<https://datatracker.ietf.org/>；
@@ -212,4 +171,4 @@ RFC 地图可以简化为五层：
 4. **协同层**：CalDAV、CardDAV、WebDAV、JMAP Sharing；
 5. **运维层**：ACME、ManageSieve、autoconfig/autodiscover、日志与报告。
 
-接下来进入附录。
+RFC 只是地图，下一章开始我们把这些标准之外的企业能力一一补齐。

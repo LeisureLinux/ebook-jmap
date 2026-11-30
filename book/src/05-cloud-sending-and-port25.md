@@ -85,7 +85,7 @@ Cloudflare 文档要点：
 - 入站域名 onboarding 会自动设置 SPF、DKIM、DMARC 等 DNS 记录；
 - Workers 的出站 TCP 连接默认禁止 25 端口，应使用 Email Workers / Email Service。
 
-### 5.3.1 Cloudflare SMTP 端点
+### Cloudflare SMTP 端点
 
 ```text
 Host: smtp.mx.cloudflare.net
@@ -117,7 +117,7 @@ curl --ssl-reqd \
   --upload-file mail.txt
 ```
 
-### 5.3.2 Workers binding
+### Workers binding
 
 ```js
 export default {
@@ -170,7 +170,7 @@ Resend 与 Cloudflare Email Sending 解决的是同一类问题：把「发信�
 2. API / SDK；
 3. SMTP 接口。
 
-### 5.5.1 SMTP 端点
+### SMTP 端点
 
 | 区域 | SMTP 主机 |
 |---|---|
@@ -200,7 +200,7 @@ Resend 与 Cloudflare Email Sending 解决的是同一类问题：把「发信�
 
 腾讯云邮件推送同样提供 API、控制台与 SMTP。
 
-### 5.6.1 SMTP 端点
+### SMTP 端点
 
 | 站点/区域 | 主机 |
 |---|---|
