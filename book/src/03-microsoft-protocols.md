@@ -232,7 +232,44 @@ Exchange 认证也经历了演进：
 - OAuth 2.0 / Modern Auth：云与 MFA 的现在；
 - FIDO2 / Certificate-based auth：无密码与高安全场景。
 
-UUMail README 明确说明 Exchange 协议支持 Basic 与 OAuth，不支持 NTLM 与 Kerberos。这是一个重要的边界：兼容 Exchange 客户端，不等于实现所有 Windows 域认证机制。
+UUMail 的 CHANGELOG（v1.2.0 Exchange 功能说明）明确写着：**Basic 与 OAuth 认证，不支持 NTLM 与 Kerberos**。README 则列出 OIDC、OAuth 2.0、LDAP、SQL 与内置认证后端、Passkey、2FA-TOTP。这是一个重要的边界：**兼容 Exchange 客户端，不等于实现所有 Windows 域认证机制**。
+
+### 一个真实场景：Evolution + SSSD 加入 AD 域的「真机真用」
+
+在讨论 Kerberos 之前，先看一个很特别、也很实用的组合。
+
+GNOME 的 **Evolution** 是 Linux 桌面上一款很独特的客户端：它不只是邮件程序，而是把邮件、日历、联系人、任务整合在一个 PIM 套件里，并且有独立的 **evolution-ews** 插件，通过 EWS 直接连接 Exchange。除了 EWS，它还支持 IMAP/POP3、CalDAV、CardDAV 与 Sieve，是一个「标准协议 + 微软协议」双修的客户端。
+
+典型场景是这样的：
+
+1. 一台 Linux PC 通过 **SSSD（System Security Services Daemon）** 以 `id_provider = ad` 加入微软 Active Directory 域；
+2. 用户用域账号登录桌面，SSSD 同时完成 LDAP 身份查询与 **Kerberos 认证**，取得 Kerberos ticket（可用 `klist` 查看）；
+3. Evolution 的 IMAP/SMTP 组件支持 **GSSAPI** 认证，直接用这台机器的 Kerberos ticket 完成单点登录，无需再输一次邮箱密码；
+4. 需要 Exchange 高级能力（日历、GAL、OAB、忙闲、规则）时，evolution-ews 走 EWS，本地域环境可用 Kerberos/NTLM，Exchange Online 则从 evolution-ews 3.27.91 起支持 **OAuth2**（App ID + Tenant ID）。
+
+这条链路的价值在国产化改造早期尤其明显。当时很多单位处于「真机真用」阶段——一台物理 Linux PC 就是一个真实办公工位，要求**一人一机、不用远程桌面、不用双机双系统**，打开邮件客户端就要能收发后端 Exchange 邮件。Evolution + SSSD + AD Kerberos 恰好满足：
+
+- 域账号统一登录，密码不在客户端二次输入；
+- 邮件、日历、通讯录在同一台机器上可用；
+- 不依赖 Windows 虚拟机或 RDP，避免「一人多机」的复杂运维；
+- 对当时尚不成熟的国产邮件服务端，是一条可以立刻验证「能不能干活」的现实路径。
+
+> 工程提示：Kerberos SSO 依赖正确的 **SPN（Service Principal Name）**、DNS 正向/反向解析与时间同步。Kerberos 对时钟偏移极敏感，通常要求各节点时间差在几分钟内；`sssd.conf`、`krb5.conf` 与 `klist` 是排障三件套。
+
+### UUMail 在这个场景里的位置
+
+UUMail 的 Exchange 兼容层支持 MAPI over HTTP、EWS、ActiveSync 14.1/16.1 与 Autodiscover，认证支持 **Basic 与 OAuth 2.0**，并可通过 LDAP/OIDC 后端对接企业目录。因此：
+
+- Evolution 的 EWS 插件可以通过 Autodiscover 发现 UUMail，并用 **OAuth 2.0**（或 Basic）接入；
+- evolution-ews 对 Exchange Online 的 OAuth2 配置方式（App ID / Tenant ID）在这里改为指向 UUMail 的 OIDC 端点；
+- 但**基于 Kerberos/GSSAPI 的无密码 SSO 目前不在 UUMail 的 Exchange 认证支持范围内**——源码中的 `GSSAPI` 常量属于 IMAP 协议解析层，不等于服务端已实现 Kerberos 认证。
+
+所以如果你的目标是「Linux 入域后完全免密收发邮件」，当前有两种现实路径：
+
+1. **IMAP/SMTP + Kerberos 前置**：用支持 GSSAPI 的 IMAP 服务（如 Cyrus IMAP，Evolution 的 IMAP 组件已验证可用 GSSAPI）作为邮箱层，UUMail 侧重协议网关与协同；
+2. **OIDC/OAuth2 + IdP SSO**：把 UUMail 接到企业 IdP（OIDC），Evolution 走 OAuth2，用 IdP 的 SSO 会话代替 Kerberos ticket。
+
+这也说明一个更大的道理：**「支持 Exchange 协议」可以解决客户端接入，「实现域认证 SSO」则属于身份基础设施，两者要分别评估**。
 
 ## Microsoft Graph：统一 API 的未来
 

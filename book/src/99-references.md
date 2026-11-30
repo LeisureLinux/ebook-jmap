@@ -137,6 +137,9 @@
 - IETF 博客：JMAP — A modern, open email protocol：<https://www.ietf.org/blog/jmap/>
 - Stalwart Labs 简介：<https://stalw.art/about>
 - Stalwart 项目：<https://github.com/stalwartlabs/stalwart>
+- evolution-ews（GNOME）：<https://gitlab.gnome.org/GNOME/evolution-ews>
+- Evolution EWS OAuth2 配置说明：<https://gitlab.gnome.org/GNOME/evolution/-/wikis/EWS-OAuth2>
+- Red Hat：以 AD 作为 SSSD 身份提供者：<https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/windows_integration_guide/sssd-ad>
 
 ## B.10 产品名录参考（Wikipedia）
 
