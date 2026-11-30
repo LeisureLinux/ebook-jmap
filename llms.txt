@@ -22,8 +22,14 @@ UUMail ( https://github.com/LeisureLinux/UUMail-Server ) is used throughout as a
 7. **JMAP Complete Guide** — Session, capabilities, methodCalls, result references, createdIds, get/changes/set/query, state delta sync, SSE/WebSocket/PushSubscription, blobs, quotas, Mail/Contacts/Calendar/Sieve data models.
 8. **RFC Guide** — RFC index by topic, including all RFCs referenced in the UUMail README.
 9. **Enterprise Capability Map** — the enterprise features beyond JMAP: secure email gateways (Symantec Messaging Gateway / Brightmail, Cisco Secure Email Gateway / IronPort), EDM (Mailchimp), mailing lists (Mailman), DLP, antivirus integration (Milter/ClamAV/ICAP/sandbox), and information rights management (AD RMS / Microsoft Purview IRM).
+10. **Sieve Email Filtering Language** — RFC 5228 base language, extension registry, ManageSieve (RFC 5804), JMAP Sieve (RFC 9661).
 
-Appendices: abbreviations (A–Z + port quick reference) and references (official specs and project docs).
+Appendices: abbreviations (A–Z + port quick reference), references (official specs and project docs), and a product catalog of historical MUA/MTA/MSA/antivirus/antispam/Milter products.
+
+## Sponsors of JMAP and Stalwart
+
+- Fastmail (founded 1999, Melbourne): creator of JMAP; Cyrus IMAP operator; brought the protocol to the IETF in 2017; RFC 8620/8621 published 2019.
+- Stalwart Labs (founded 2019): Rust all-in-one mail & collaboration server; first release 2022; dual-licensed AGPL-3.0 / SELv2; UUMail is an AGPL-only fork with enterprise code removed and a Chinese WebUI.
 
 ## Key JMAP Capabilities
 

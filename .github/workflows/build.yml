@@ -73,8 +73,10 @@ jobs:
             src/07-*.md \
             src/08-*.md \
             src/09-*.md \
+            src/10-*.md \
             src/98-*.md \
-            src/99-*.md \
+            src/99-references.md \
+            src/99z-*.md \
             -o ../dist/jmap.pdf
 
       - name: Build ePub
@@ -100,8 +102,10 @@ jobs:
             src/07-*.md \
             src/08-*.md \
             src/09-*.md \
+            src/10-*.md \
             src/98-*.md \
-            src/99-*.md \
+            src/99-references.md \
+            src/99z-*.md \
             -o ../dist/jmap.epub
 
       - name: Strip ePub landmarks nav (post-processing)
@@ -130,8 +134,10 @@ jobs:
             src/07-*.md \
             src/08-*.md \
             src/09-*.md \
+            src/10-*.md \
             src/98-*.md \
-            src/99-*.md \
+            src/99-references.md \
+            src/99z-*.md \
             -o ../dist/jmap.html
 
       - name: Prepare GitHub Pages site

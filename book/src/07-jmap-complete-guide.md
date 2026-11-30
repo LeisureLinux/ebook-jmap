@@ -2,6 +2,28 @@
 
 > JMAP（JSON Meta Application Protocol）不是「把 IMAP 命令翻译成 JSON」这么简单。它是一套面向 Web 与移动互联网的通用数据同步协议：HTTPS 传输、JSON 序列化、批处理调用、能力协商、增量同步、推送通知与统一数据模型。本章从 RFC 8620 核心协议讲到 RFC 8621 邮件模型，再到主要扩展与 UUMail 的实现。
 
+## Fastmail：JMAP 背后的公司
+
+要理解 JMAP 为什么长成今天这样，绕不开 Fastmail。
+
+Fastmail 是一家澳大利亚的付费邮件服务商，1999 年由 Jeremy Howard 与 Rob Mueller 等人创办。创办时的目标是填补一个空白：在「ISP 提供的免费 POP 邮箱」「满是广告的免费 Webmail（Hotmail、RocketMail）」与「笨重的企业系统」之间，为小企业和高要求个人用户提供**付费、无广告、快速、开放（支持 POP/IMAP）**的专业邮件服务。2002 年开始收费，用户增长几乎全靠口碑与 emaildiscussions.com 论坛。
+
+几个关键节点：
+
+- **2010 年**：Fastmail 被 Opera Software 收购；
+- **2013 年**：Opera 战略调整后，几名员工把公司买回，重新独立；
+- **2015 年**：收购了历史更久的邮件服务商 Pobox，并在之后多年完成整合；
+- **2012 年**：Webmail 界面从 HTML 页面升级为 AJAX 应用；
+- **2014 年 12 月**：Fastmail 博客宣布 JMAP，最初是自家专有协议；
+- **2018 年**：Fastmail 把界面迁移到基于 JMAP 的实现；
+- **2019 年**：RFC 8620 / 8621 作为 IETF 标准发布。
+
+Fastmail 有一位核心人物值得记住：**Bron Gondwana**，现任 CEO，Cyrus IMAP 开源邮件服务器董事会成员，IETF JMAP 与 EXTRA 工作组联合主席。JMAP 早期叫「JSON Mail Access Protocol」，Fastmail 用 Perl 写了服务端框架，还做了一个 JMAP 代理；RFC 8620/8621 的主要作者 **Neil Jenkins** 也是 Fastmail 的规范编辑。
+
+Fastmail 把 JMAP 交给 IETF 是有意为之。官方博客说得很清楚：他们担心邮件世界变得「越来越封闭，现代邮件访问的开放标准缺失，专有协议成为唯一选择，形成围墙花园」。JMAP 在 IETF 经历了一次大改造——认证部分被移除（改为依赖 HTTP 层）、方法名拆成 `对象/动作` 形式——才成为今天的中立标准。Fastmail 自己运行 Cyrus IMAP 服务器，并与 Cyrus 团队合作让开源服务端完整支持 JMAP。
+
+**Fastmail 的商业模式也解释了 JMAP 的气质**：靠订阅收费、不卖用户数据、不做广告，因此它愿意投入开放标准，把「高效同步、多设备、可迁移」做成协议能力，而不是靠私有协议锁定用户。
+
 ## JMAP 的诞生与目标
 
 JMAP 由 Fastmail 发起，2019 年由 IETF 发布为核心标准：
@@ -668,6 +690,41 @@ UUMail 同时支持 ManageSieve（RFC 5804）与 JMAP Sieve（RFC 9661），还�
 - **RFC 9219（S/MIME Signature Verification）**：服务器返回 S/MIME 签名验证状态；
 - **RFC 9661**：Sieve 管理；
 - **RFC 9219 / 9936 / 9980**：S/MIME 与 OpenPGP 的后量子相关扩展（UUMail README 提及）。
+
+## Stalwart：从开源项目到 UUMail
+
+JMAP 要落地，必须有服务端实现。除了 Fastmail 自己使用的 Cyrus IMAP，另一个重要角色是 **Stalwart**。
+
+### Stalwart Labs 与 Stalwart 项目
+
+- **公司**：Stalwart Labs 成立于 **2019 年 7 月**，创始人此前有三十多年邮件与企业软件经验；
+- **开发**：Stalwart 邮件服务器始于 **2021 年 9 月**，**2022 年 9 月**首次公开发布；
+- **定位**：一个用 **Rust** 编写的「单体式邮件与协作服务器」，把 JMAP、IMAP4、POP3、SMTP、CalDAV、CardDAV、WebDAV 放进同一个产品，内置反垃圾与反钓鱼过滤，强调安全默认值与从一开始设计的集群能力；
+- **采用**：官方称用户包括政府、大学、托管服务商、邮件服务商与各类企业；
+- **热度**：GitHub 上星标过万的邮件服务器项目之一。
+
+### 许可证：AGPL 社区版 + 商业企业版
+
+上游 Stalwart 采用**双许可**：
+
+| 版本 | 许可 | 特点 |
+|---|---|---|
+| Community | AGPL-3.0 | 自由使用/修改/分发，修改版对外提供网络服务须开放源码 |
+| Enterprise | SELv2（专有） | 商业授权，免 AGPL 义务，含多租户、SCIM、AI 垃圾过滤、仪表盘、实时追踪、分片/只读副本等 |
+
+源码仓库中每个文件都带 SPDX 许可标记，默认编译包含 `enterprise` feature。
+
+### UUMail（悠邮）从哪里来
+
+**UUMail 是 Stalwart 社区版的独立 fork**，由 LeisureLinux 维护：
+
+- 克隆点：上游 v1.2.1（2026-11-25）；
+- 目标：得到一份**完全开源、无商业授权依赖**的邮件服务器；
+- 做法：删除 66 个纯 SEL 专有源文件、2123 个 SEL 代码片段、32 个 WebUI 企业功能文件，统一 SPDX 为 `AGPL-3.0-only`，默认 feature 改为 `["rocks", "keep", "exchange"]`；
+- 增强：内置简体中文 WebUI（676 条文案），移除 Docker 部署，改为单二进制 + 一键安装脚本；
+- 结果：保留全协议支持、反垃圾、加密、搜索、Web 管理等社区版能力，同时新增 Exchange 协议族支持。
+
+UUMail README 里那些 JMAP 能力（RFC 8621/9661、WebSocket、Blob、Quota、Contacts、Sieve、Sharing）都是从 Stalwart 社区版继承而来。理解这条血缘，就能理解为什么 UUMail 的协议覆盖面这么广、又为什么它没有 license key 与 AI 垃圾过滤等企业功能——那是有意移除的。
 
 ## UUMail 中的 JMAP 实现全景
 

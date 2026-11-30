@@ -54,7 +54,9 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 第 7 章 | [JMAP 完整介绍](book/src/07-jmap-complete-guide.md) | Session、capabilities、方法调用、批处理、引用、state/changes、push、WebSocket、blob、邮件数据模型 |
 | 第 8 章 | [相关 RFC 简要指南](book/src/08-rfc-guide.md) | RFC 编号索引、按主题分组、UUMail README 中出现的 RFC 速查 |
 | 第 9 章 | [企业安全能力版图：JMAP 之外的全栈组件](book/src/09-enterprise-capabilities.md) | SEG（Symantec/Cisco）、EDM（Mailchimp）、邮件列表（Mailman）、DLP、防病毒对接、IRM/RMS 权限管理 |
+| 第 10 章 | [Sieve 邮件过滤语言](book/src/10-sieve-deep-dive.md) | RFC 5228 基础、扩展体系、ManageSieve、JMAP Sieve（RFC 9661） |
 | 附录 A | [缩略词汇总](book/src/98-abbreviations.md) | 200+ 术语速查 |
+| 附录 C | [邮件产品名录](book/src/99z-appendix-c-product-catalog.md) | MUA/MTA/MSA/MDA/Antivirus/Antispam/Milter 分类 |
 | 附录 B | [参考材料](book/src/99-references.md) | RFC、官方规范、项目文档与延伸阅读 |
 
 ---

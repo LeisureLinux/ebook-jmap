@@ -1,4 +1,4 @@
-# 附录 A：缩略词汇总
+# 附录 A：缩略词汇总 {.unnumbered}
 
 > 本附录按字母顺序汇总全书出现的缩略语。同一术语可能有多个中文译法，这里采用工程实践中最常见的说法。
 
@@ -17,6 +17,7 @@
 | BCC | Blind Carbon Copy | 密送 |
 | BEC | Business Email Compromise | 商业邮件欺诈 |
 | SEG | Secure Email Gateway | 安全邮件网关 |
+| MDM | Mobile Device Management | 移动设备管理（EAS 设备策略） |
 | BES | BlackBerry Enterprise Server | 黑莓企业服务器 |
 | BIMI | Brand Indicators for Message Identification | 品牌标识（邮件头像认证） |
 | BLOB | Binary Large Object | 二进制大对象 |
@@ -107,7 +108,8 @@
 | OAB | Offline Address Book | 离线通讯录 |
 | OAuth 2.0 | Open Authorization 2 | 授权框架 |
 | OIDC | OpenID Connect | 基于 OAuth 2.0 的身份层 |
-| OOF | Out of Office | 外出自动回复 |
+| OOF | Out of Office | 外出自动回复（Exchange/EWS 术语，常与 OOO 混用） |
+| OOO | Out of Office | 自动回复，常见于 Gmail/Lotus Notes 等；见 OOF、VacationResponse |
 | OST | Offline Storage Table | Outlook 离线数据文件 |
 | PACC | Profile Auto Configuration / 自动配置规范 | 邮件客户端自动配置 |
 | PAM | Pluggable Authentication Modules | 可插拔认证模块 |
@@ -146,7 +148,8 @@
 | URI | Uniform Resource Identifier | 统一资源标识符 |
 | URL | Uniform Resource Locator | 统一资源定位符 |
 | UTC | Coordinated Universal Time | 协调世界时 |
-| VAPID | Voluntary Application Server Identification | Web Push 自愿应用服务器标识 |
+| VAPID | Voluntary Application Server Identification | Web Push 自愿应用服务器标识（RFC 9749 用于 JMAP Push） |
+| Web Push | Web Push Protocol | 浏览器推送协议（RFC 8030/8291） |
 | vCard | Virtual Contact File | 电子名片格式 |
 | WBXML | WAP Binary XML | 二进制 XML（EAS 使用） |
 | WebDAV | Web Distributed Authoring and Versioning | Web 分布式创作与版本控制 |

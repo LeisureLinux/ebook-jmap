@@ -1,4 +1,4 @@
-# 附录 B：参考材料
+# 附录 B：参考材料 {.unnumbered}
 
 > 本附录列出本书写作时使用与推荐的材料。链接以官方规范与项目文档为主，按主题分组。
 
@@ -63,6 +63,9 @@
 - RFC 4918 — WebDAV：<https://www.rfc-editor.org/rfc/rfc4918>
 - RFC 3744 — WebDAV ACL：<https://www.rfc-editor.org/rfc/rfc3744>
 - RFC 5804 — ManageSieve：<https://www.rfc-editor.org/rfc/rfc5804>
+- RFC 1035 — DNS（MX 记录定义）：<https://www.rfc-editor.org/rfc/rfc1035>
+- RFC 2181 — DNS 澄清（MX 不得指向 CNAME）：<https://www.rfc-editor.org/rfc/rfc2181>
+- RFC 7505 — Null MX（本域不收邮件）：<https://www.rfc-editor.org/rfc/rfc7505>
 - RFC 2782 — DNS SRV：<https://www.rfc-editor.org/rfc/rfc2782>
 - RFC 6186 — Mail Service SRV：<https://www.rfc-editor.org/rfc/rfc6186>
 - RFC 6570 — URI Template：<https://www.rfc-editor.org/rfc/rfc6570>
@@ -122,6 +125,29 @@
 - How Azure Rights Management works (technical details)：<https://learn.microsoft.com/en-us/purview/rights-management-how-does-it-work>
 - ClamAV：<https://www.clamav.net/>
 - Amavisd-new：<https://www.ijs.si/software/amavisd/>
+
+## B.9 Sieve、Fastmail 与 Stalwart
+
+- RFC 5228 — Sieve 基础语言：<https://www.rfc-editor.org/rfc/rfc5228>
+- RFC 5804 — ManageSieve：<https://www.rfc-editor.org/rfc/rfc5804>
+- RFC 9661 — JMAP Sieve：<https://www.rfc-editor.org/rfc/rfc9661>
+- IANA Sieve Extensions 注册表：<https://www.iana.org/assignments/sieve-extensions>
+- Fastmail 历史（25 周年）：<https://www.fastmail.com/blog/twenty-five-years-of-fastmail/>
+- Fastmail：Ten years of JMAP：<https://www.fastmail.com/blog/ten-years-of-jmap/>
+- IETF 博客：JMAP — A modern, open email protocol：<https://www.ietf.org/blog/jmap/>
+- Stalwart Labs 简介：<https://stalw.art/about>
+- Stalwart 项目：<https://github.com/stalwartlabs/stalwart>
+
+## B.10 产品名录参考（Wikipedia）
+
+- <https://en.wikipedia.org/wiki/Email_client>
+- <https://en.wikipedia.org/wiki/Mail_transfer_agent>
+- <https://en.wikipedia.org/wiki/ClamAV>
+- <https://en.wikipedia.org/wiki/SpamAssassin>
+- <https://en.wikipedia.org/wiki/Sieve_(mail_filtering_language)>
+- <https://en.wikipedia.org/wiki/Outlook_Express>
+- <https://en.wikipedia.org/wiki/Qmail>
+- <https://en.wikipedia.org/wiki/Mailman>
 
 ## B.8 延伸阅读
 
