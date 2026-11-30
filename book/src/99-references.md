@@ -148,6 +148,16 @@
 - <https://en.wikipedia.org/wiki/Outlook_Express>
 - <https://en.wikipedia.org/wiki/Qmail>
 - <https://en.wikipedia.org/wiki/Mailman>
+- <https://en.wikipedia.org/wiki/Mutt_(email_client)>
+- <https://en.wikipedia.org/wiki/Blue_Coat_Systems>
+- Blue Coat DLP 产品概述：<https://www.techtarget.com/cybersecurity/feature/Blue-Coat-DLP-Data-loss-prevention-product-overview>
+- Spamhaus Blocklists：<https://www.spamhaus.org/blocklists>
+- Spamhaus DNSBL Fair Use Policy：<https://www.spamhaus.org/blocklists/dnsbl-fair-use-policy>
+- SURBL：<https://www.surbl.org/>
+- SpamCop Blocking List：<https://www.spamcop.net/bl.shtml>
+- 亚信安全邮件产品：<https://www.asiainfo-sec.com/product/detail-24.html>
+- 奇安信邮件威胁感知系统：<https://www.qianxin.com/product/detail/pid/441>
+- 天融信产品中心：<https://www.topsec.com.cn/productx.html>
 
 ## B.8 延伸阅读
 

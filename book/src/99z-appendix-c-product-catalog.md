@@ -2,7 +2,7 @@
 
 > 本附录按角色分类，列出邮件史上值得记住的开源与商业产品。目的是让读者在读到「MTA」「milter」「贝叶斯过滤」这些词时，能对应到真实产品。以 Wikipedia 通行条目与项目官网为准；标注「已退役」的产品仍常见于遗留系统。
 
-## C.1 MUA：邮件用户代理（客户端）
+## C.1 MUA：邮件用户代理（客户端） {.unnumbered}
 
 ### 图形化客户端
 
@@ -28,11 +28,28 @@
 | `mail` / `Mail` | Unix 最古老的命令行邮件程序 |
 | `elm` | 1980s–90s 全屏终端客户端 |
 | `pine` / `alpine` | University of Washington 开发，易用的终端客户端 |
-| `mutt` | 高度可定制，密钥绑定，邮件列表文化常用 |
-| `neomutt` | mutt 的现代 fork |
+| `mutt` | 高度可定制，密钥绑定，邮件列表文化常用；开源，至今活跃 |
+| `neomutt` | mutt 的现代 fork，合并大量补丁 |
 | Emacs Gnus / vm / rmail | Emacs 生态的邮件与新闻阅读器 |
+| `nmh` / `mh` | 早期 MH 消息处理系统，每条邮件一个文件与命令 |
+| `mailx` / `bsd-mailx` / `s-nail` | Unix `mail` 的现代实现 |
+| `alpine` | pine 的官方后续维护版本 |
 
-## C.2 MTA：邮件传输代理（服务器到服务器）
+### 邮件列表与 EDM（非 MUA，但与邮件文化密切相关）
+
+| 产品 | 说明 |
+|---|---|
+| GNU Mailman 2 / 3 | 最著名的开源邮件列表管理器，Python 编写；订阅/退订/归档/审核；Mailman 3 为现代版本 |
+| Majordomo | 早期 Perl 邮件列表管理器，Mailman 的前辈，已基本退役 |
+| Listserv | 商业邮件列表软件（L-Soft），学术与机构用户多 |
+| ezmlm | DJB 生态的邮件列表软件，与 qmail 配套 |
+| Sympa | 开源邮件列表管理器，支持 Web 界面与 LDAP |
+| Mailchimp | 商业 EDM/营销自动化平台（见第 9 章） |
+| phpList | 开源电子通讯/营销邮件工具 |
+
+这些产品与 MUA 的区别：MUA 面向「我读我的信」，邮件列表管理器面向「一群人订阅与讨论」。
+
+## C.2 MTA：邮件传输代理（服务器到服务器） {.unnumbered}
 
 | 产品 | 作者/组织 | 年代 | 许可 | 说明 |
 |---|---|---|---|---|
@@ -49,7 +66,7 @@
 | UUMail / Stalwart | Stalwart Labs / LeisureLinux | 2022– | AGPL / 商业 | Rust 单二进制全栈服务器，内置 MTA 与多协议 |
 | CommuniGate Pro | CommuniGate Systems | 1990s– | 商业 | 多协议企业邮件服务器 |
 
-## C.3 MSA：邮件提交代理
+## C.3 MSA：邮件提交代理 {.unnumbered}
 
 MSA 常与 MTA 同进程，单独产品较少；以下产品在「用户提交」环节扮演角色：
 
@@ -64,7 +81,7 @@ MSA 常与 MTA 同进程，单独产品较少；以下产品在「用户提交�
 
 > 历史上 MSA 与 MTA 的拆分由 RFC 2476 / 4409 / 6409 推动，主要目的是把「用户提交」与「服务器中继」的策略分开。
 
-## C.4 MDA / MRA：投递与检索
+## C.4 MDA / MRA：投递与检索 {.unnumbered}
 
 | 产品 | 说明 |
 |---|---|
@@ -76,7 +93,7 @@ MSA 常与 MTA 同进程，单独产品较少；以下产品在「用户提交�
 | UW IMAP | University of Washington 的 IMAP 实现，许多发行版曾用 |
 | Zimbra / iRedMail / Mailcow | 邮件套件，整合 MTA + MDA + MRA + Webmail |
 
-## C.5 Antivirus：邮件防病毒
+## C.5 Antivirus：邮件防病毒 {.unnumbered}
 
 | 产品 | 公司/组织 | 许可 | 说明 |
 |---|---|---|---|
@@ -91,7 +108,7 @@ MSA 常与 MTA 同进程，单独产品较少；以下产品在「用户提交�
 
 **对接方式**：Milter（clamav-milter）、Amavisd-new 串联、ICAP、SMTP 代理、云 API。详见第 9 章。
 
-## C.6 Antispam：反垃圾邮件
+## C.6 Antispam：反垃圾邮件 {.unnumbered}
 
 | 产品 | 作者/组织 | 许可 | 说明 |
 |---|---|---|---|
@@ -107,7 +124,43 @@ MSA 常与 MTA 同进程，单独产品较少；以下产品在「用户提交�
 | Cisco IronPort / SenderBase | Cisco | 商业 | 发件人信誉与网关反垃圾 |
 | Proofpoint / Mimecast | 各家 | 商业 | 云邮件安全与反垃圾 |
 
-## C.7 Milter：邮件过滤接口
+### C.6.1 DNSBL / RBL：黑名单数据源 {.unnumbered}
+
+反垃圾系统大量依赖第三方维护的实时黑名单。这些数据源通过 DNS 查询，把 IP 或域名编码成反向查询名，返回特定状态码表示「已列出」。
+
+| 数据源 | 组织 | 类型 | 说明 |
+|---|---|---|---|
+| Spamhaus SBL | Spamhaus（非营利） | IP | 恶意网络与发垃圾 IP 段 |
+| Spamhaus XBL | Spamhaus | IP | 被入侵/被利用的机器 |
+| Spamhaus PBL | Spamhaus | IP | 按策略不应直接发信的终端 IP（动态 IP/宽带） |
+| Spamhaus ZEN | Spamhaus | IP | SBL+XBL+PBL+CSS 合并，最常用 |
+| Spamhaus DBL | Spamhaus | 域名 | 低信誉域名（钓鱼/恶意/垃圾） |
+| Spamhaus DROP/EDROP | Spamhaus | 网段 | 被劫持或全天候恶意的网段，适合防火墙层 |
+| SURBL | SURBL 项目 | 域名/URI | 邮件正文里出现的垃圾/钓鱼域名 |
+| URIBL | URIBL 项目 | 域名/URI | URI 信誉，商业使用需订阅 |
+| SpamCop Blocking List | SpamCop | IP | 由用户举报驱动的垃圾源列表 |
+| Barracuda BRBL | Barracuda | IP | 商业厂商维护，公开查询 |
+| SORBS | SORBS | IP | 开放代理、动态 IP 等 |
+| CBL (cbl.abuseat.org) | abuse.at | IP | 被僵尸网络控制的 IP |
+| Invaluement | Invaluement | IP/域名 | 商业高质量列表 |
+| SenderBase / Talos | Cisco | 信誉服务 | 发件人信誉，IronPort 生态使用 |
+| 国内自建 RBL | 各机构 | IP/域名 | 企业内部可按本书姊妹篇方法自建私有 RBL |
+
+> 使用注意：Spamhaus 公共镜像有 **Fair Use Policy**，免费额度面向中小组织非商业用途，大流量/商业场景需订阅 Datafeed；查询量过大或来自共享托管环境会被拒。配置时优先使用 ZEN 一次查询代替多个列表，减少 DNS 压力。
+
+### C.6.2 商业 SEG 的格局 {.unnumbered}
+
+| 产品 | 现状 |
+|---|---|
+| Symantec Messaging Gateway（原 Brightmail Gateway） | Broadcom，设备/虚拟/私有云 |
+| Cisco Secure Email Gateway（原 IronPort ESA） | AsyncOS，设备/虚拟/云 |
+| Proofpoint / Mimecast | 云邮件安全龙头 |
+| Trend Micro / Sophos / Kaspersky / Trellix | 各有邮件网关产品线 |
+| Blue Coat | 见 C.8 特殊说明 |
+| 亚信安全 IMSA + DDEI | 见 C.10 国内厂商 |
+| 奇安信 邮件威胁感知/检测系统 | 见 C.10 |
+
+## C.7 Milter：邮件过滤接口 {.unnumbered}
 
 Milter（Mail Filter）是 Sendmail 引入的协议，Postfix 等 MTA 也支持，允许外部程序在 SMTP 会话过程中检查/修改邮件。
 
@@ -123,32 +176,65 @@ Milter（Mail Filter）是 Sendmail 引入的协议，Postfix 等 MTA 也支持�
 | Amavisd-new | 严格说是内容扫描框架，常通过 Milter 或 SMTP 代理串联 AV/反垃圾 |
 | Rspamd Milter | Rspamd 可作为 Milter 接入 |
 
-## C.8 其它值得记住的名字
+## C.8 其它值得记住的名字 {.unnumbered}
 
 | 名称 | 类别 | 说明 |
 |---|---|---|
 | eDiscovery | 合规能力 | 法律发现：对全员邮箱做搜索、采集、审查、导出；Exchange/Purview 有内置功能 |
 | Veritas Enterprise Vault | 归档 | 企业邮件归档与合规存储产品（Veritas 被 Symantec 收购后几经易手） |
 | Symantec Enterprise Vault | 归档 | 同上，曾是企业邮件归档的事实标准 |
-| Mailman | 邮件列表 | GNU 邮件列表管理器，开源社区标准 |
-| Mailchimp | EDM | 营销邮件与自动化平台 |
+| Mailman | 邮件列表 | GNU 邮件列表管理器，开源社区标准（见 C.1） |
+| Mailchimp | EDM | 营销邮件与自动化平台（见 C.1） |
+| Blue Coat DLP | DLP | 单设备 DLP，可配置为 SMTP MTA 处理邮件流；详见下方说明 |
+| Blue Coat ProxySG | Web 网关 | 安全 Web 网关，非邮件网关，但 DLP 与之联动 |
+
+**关于 Blue Coat（蓝色海岸）是否做邮件产品**：
+
+Blue Coat Systems（前身为 CacheFlow，1996 年成立，2002 年改名）以 **ProxySG 安全 Web 网关**闻名，产品线包括 ProxySG、SSL Visibility、PacketShaper、MACH5、K9 Web Protection 等——**没有一款独立的邮件安全网关**。它确实有 **Blue Coat DLP** 设备，可对 SMTP 邮件、Webmail、HTTP/HTTPS、FTP 等做数据防泄露监控，并能配置成 SMTP MTA 处理邮件流；但这是 DLP 能力，不是反垃圾邮件网关。
+
+2016 年 Symantec 以 46.5 亿美元收购 Blue Coat，Blue Coat CEO Greg Clark 出任 Symantec CEO；2019 年 Symantec 企业业务（含 Blue Coat 技术）被卖给 Broadcom。因此今天看到的「邮件安全 + Web 网关 + DLP」能力，很多是 Symantec/Broadcom 整合后的产物。
+
+> 一句话：**Blue Coat 是 Web 网关与 DLP 厂商，不是传统邮件网关厂商；它和邮件的关系主要通过 DLP 与后来的 Symantec 整合产生。**
 | OpenPGP / GnuPG | 加密 | 端到端加密标准与实现 |
 | S/MIME | 加密 | 基于 PKI 的邮件签名/加密标准 |
 
 > 注：Veritas Enterprise Vault 历史上的所有权几经变化（Veritas → Symantec → 再次独立），这里按通行称呼列出。
 
-## C.9 分类速查
+## C.9 国内厂商：邮件安全与相关产品 {.unnumbered}
+
+国内安全厂商的邮件产品多以「邮件安全网关」「威胁感知」「邮件 DLP」形态出现，常与本地威胁情报、沙箱和等保/信创合规绑定。
+
+| 厂商 | 产品 | 说明 |
+|---|---|---|
+| 亚信安全（AsiaInfo Security，688225） | IMSA 邮件安全网关 | 反垃圾、病毒过滤、内容过滤，常与 DDEI 联动形成三层防护 |
+| 亚信安全 | DDEI 深度威胁邮件网关（信桅） | 定向攻击/APT 邮件防护，恶意附件检测、URL 分析、文件与 Web 沙箱、BEC/钓鱼防护、邮件归档 |
+| 奇安信（Qi-AnXin，688561） | 邮件威胁感知系统 / 邮件威胁检测系统 | 多引擎附件检测、URL 信誉库、机器学习钓鱼识别、异常登录行为分析、SPF/DKIM/DMARC 仿冒分析，可与天眼系统联动 |
+| 天融信（Topsec） | 邮件数据防泄漏系统 | 依托深度内容识别，提供邮件数据泄漏监测与防护；另有昆仑系列过滤网关、网络/终端 DLP |
+| 宇信安（Cellopoint） | Cellopoint Secure Email Gateway | 台湾地区厂商，邮件安全网关，含 SRL 发件人信誉、灰名单、SPF、字典攻击防护、隔离区 |
+| 360 / 腾讯 / 网易 | 企业邮箱安全能力 | 以邮箱服务形态提供反垃圾与安全技术，非独立网关产品 |
+
+> 提示：国内厂商产品线更新较快，采购时应以官网最新资料为准；本表按公开资料整理，不构成推荐。
+
+## C.10 分类速查 {.unnumbered}
 
 ```text
 MUA:  Outlook Express, The Bat!, Foxmail, Pegasus, Eudora,
-      Thunderbird, Outlook, Apple Mail, K-9, mutt, pine, alpine
+      Thunderbird, Outlook, Apple Mail, K-9, mutt, neomutt,
+      pine/alpine, elm, Gnus, nmh, mailx
+LIST: Mailman, Majordomo, Listserv, ezmlm, Sympa, Mailchimp, phpList
 MTA:  sendmail, Postfix, Exim, qmail, Exchange, Domino, Zimbra,
       Cyrus IMAP, UUMail/Stalwart
 MSA:  Postfix submission(587), Dovecot Submission, Exchange CAS
 MDA:  procmail, maildrop, Dovecot LMTP, Cyrus
 MRA:  Dovecot, Cyrus IMAP, Courier-IMAP, UW IMAP
-AV:   ClamAV, Sophos, Kaspersky, Trend Micro, Symantec/Broadcom
-AS:   SpamAssassin, Rspamd, bogofilter, Pyzor, DNSBL, Brightmail, IronPort
+AV:   ClamAV, Sophos, Kaspersky, Trend Micro, Symantec/Broadcom,
+      天融信/奇安信多引擎检测
+AS:   SpamAssassin, Rspamd, bogofilter, Pyzor, Brightmail, IronPort
+DNSBL: Spamhaus SBL/XBL/PBL/ZEN/DBL/DROP, SURBL, URIBL,
+       SpamCop, Barracuda, SORBS, CBL, SenderBase/Talos
+SEG:  Symantec Messaging Gateway, Cisco Secure Email Gateway,
+      Proofpoint, Mimecast, 亚信 IMSA/DDEI, 奇安信邮件威胁感知
+DLP:  Symantec DLP, Blue Coat DLP, 天融信邮件 DLP, Purview
 Milter: libmilter, clamav-milter, spamass-milter, OpenDKIM,
         milter-greylist, Rspamd
 ```
