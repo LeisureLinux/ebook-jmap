@@ -4,7 +4,7 @@
 
 ## D.1 MTA：邮件传输代理 {.unnumbered}
 
-| 软件包 | 版本（本机 stable） | 状态 | 说明 |
+| 软件包 | 版本 | 状态 | 说明 |
 |---|---|---|---|
 | `exim4` / `exim4-daemon-light` / `exim4-daemon-heavy` | 4.100.1 | 活跃 | Debian 默认 MTA，配置语言强大；`heavy` 版含 LDAP/SQL/SASL 等 |
 | `postfix` | 3.10.13 | 活跃 | 最流行的 Linux MTA；配套 `postfix-ldap/mysql/pgsql/sqlite/pcre/lmdb/mongodb` 等后端模块 |
@@ -168,27 +168,10 @@
 | `email-reminder` / `rss2email` | 提醒与 RSS 转邮件 |
 | `c-sig` / `t-prot` / `fullquottel` | 签名与引用清理 |
 
-## D.12 上游停滞但仍常见的包 {.unnumbered}
-
-| 软件包 | 说明 |
-|---|---|
-| `ssmtp`、`esmtp` | 老牌轻量 MTA，已被 `msmtp`/`nullmailer` 取代 |
-| `procmail` | 经典 MDA，规则语言仍在使用，但上游多年无新版本 |
-| `crm114` | 统计分类器，版本号停留在 2010 |
-| `biff`、`compface` | 早期 Unix 邮件通知与面部图标工具 |
-| `solid-pop3d`、`pop3browser` | 老一代 POP3 工具 |
-| `smartlist` | 早期邮件列表软件 |
-
-> 说明：这些包在 Debian stable 中依然存在（有的只是被其它包依赖），但上游开发活跃度低。新部署不建议作为首选。
-
 # 跋 {.unnumbered}
 
 35 年的职业生涯，走到尽头是做自媒体，希望能得到你的关注和一键三连：
 
-公众号二维码：
-
-![公众号二维码：LeisureLinux](../images/LeisureLinux-QRCode.jpg){width=45%}
-
-B 站频道二维码：
-
-![B 站频道二维码：LeisureLinux](../images/bilibili-leisurelinux-qr.png){width=45%}
+| | |
+|:---:|:---:|
+| ![公众号：LeisureLinux](../images/LeisureLinux-QRCode.jpg){width=31%} | ![B 站：LeisureLinux](../images/bilibili-leisurelinux-qr.png){width=31%} |
