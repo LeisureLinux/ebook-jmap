@@ -83,7 +83,7 @@
 \fancyhead[LE]{\thepage\quad\textit{\leftmark}}
 \fancyhead[RO]{\textit{\rightmark}\quad\thepage}
 \let\oldmainmatter\mainmatter
-\renewcommand{\mainmatter}{\oldmainmatter\pagestyle{fancy}}
+% fancy is enabled right after the 序 chapter (see 00-preface.md), not at \mainmatter
 % No blank pages between chapters/cover/TOC.
 \renewcommand{\cleardoublepage}{\clearpage}
 \renewcommand{\chaptermark}[1]{\markboth{第 \thechapter 章\quad #1}{}}
@@ -120,9 +120,11 @@
 \renewcommand{\frontmatter}{\pagenumbering{roman}}
 % Keep cover/TOC pages completely free of headers and page numbers.
 \let\oldtableofcontents\tableofcontents
-\renewcommand{\tableofcontents}{%
-  \pagestyle{empty}%   % no footer on any TOC page
-  \oldtableofcontents%
-  \thispagestyle{empty}%
-  \pagestyle{empty}%
+\renewcommand{\tableofcontents}{\oldtableofcontents\thispagestyle{empty}\pagestyle{empty}}
+% Kill the plain page style's footer entirely (TOC page 1 uses \thispagestyle{plain})
+\makeatletter
+\renewcommand{\ps@plain}{%
+  \let\@evenhead\@empty\let\@oddhead\@empty
+  \let\@evenfoot\@empty\let\@oddfoot\@empty
 }
+\makeatother
