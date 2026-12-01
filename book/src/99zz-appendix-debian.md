@@ -180,3 +180,15 @@
 | `smartlist` | 早期邮件列表软件 |
 
 > 说明：这些包在 Debian stable 中依然存在（有的只是被其它包依赖），但上游开发活跃度低。新部署不建议作为首选。
+
+# 跋 {.unnumbered}
+
+35 年的职业生涯，走到尽头是做自媒体，希望能得到你的关注和一键三连：
+
+公众号二维码：
+
+![公众号二维码：LeisureLinux](../images/LeisureLinux-QRCode.jpg){width=45%}
+
+B 站频道二维码：
+
+![B 站频道二维码：LeisureLinux](../images/bilibili-leisurelinux-qr.png){width=45%}

@@ -359,3 +359,5 @@ Exchange Online 有 In-Place Hold / eDiscovery；开源侧有 Mailcow、iRedMail
 - IRM/RMS 把使用权限与内容绑定，是传输加密之外的持续保护；
 - JMAP 只定义同步接口，这些企业能力由服务端产品与外围系统补齐；
 - UUMail 提供协议与策略执行点，完整企业能力需与商业/开源组件组合。
+
+这些「邮件到达之后发生什么」的规则，下一章将展开 Sieve 过滤语言。

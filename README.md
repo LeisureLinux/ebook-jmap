@@ -13,8 +13,8 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 格式 | 入口 |
 |---|---|
 | 🌐 HTML 在线版 | <https://leisurelinux.github.io/ebook-jmap/> |
-| 📄 PDF | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v0.7.3).pdf) |
-| 📱 ePub | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v0.7.3).epub) |
+| 📄 PDF | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v1.0.1).pdf) |
+| 📱 ePub | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v1.0.1).epub) |
 
 ---
 

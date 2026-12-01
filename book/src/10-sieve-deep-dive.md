@@ -190,3 +190,5 @@ UUMail 的实现里，服务器把 `x:MailRule` 规则与 vacation 响应**编�
 - JMAP Sieve（RFC 9661）把脚本管理带进 JSON/HTTPS 世界；
 - UUMail 同时支持两者，并把邮件规则编译成 Sieve 执行；
 - 自动回复在 Sieve 里叫 `vacation`，在 Exchange 里叫 OOF——附录 A 已收录这两个缩写。
+
+规则之外的「垃圾邮件如何被识别」，将在下一章深入反垃圾机制。

@@ -751,63 +751,6 @@ JMAP 要落地，必须有服务端实现。除了 Fastmail 自己使用的 Cyru
 
 UUMail 里那些 JMAP 能力（RFC 8621/9661、WebSocket、Blob、Quota、Contacts、Sieve、Sharing）都是从 Stalwart 社区版继承而来。理解这条血缘，就能理解为什么 UUMail 的协议覆盖面这么广、又为什么它没有 license key 与 AI 垃圾过滤等企业功能——那是有意移除的。
 
-## UUMail 中的 JMAP 实现全景
-
-根据 UUMail，其 JMAP 支持包括：
-
-- 邮件 JMAP（RFC 8621）；
-- Sieve 脚本 JMAP（RFC 9661）；
-- JMAP 对象元数据草案（覆盖邮件、邮箱、日历、通讯录、文件、Sieve）；
-- WebSocket（RFC 8887）；
-- Blob 管理（RFC 9404）；
-- 配额（RFC 9425）；
-- 日历 JMAP 草案；
-- 通讯录 JMAP（RFC 9610）；
-- 文件存储 JMAP 草案；
-- JMAP 共享（RFC 9670）。
-
-CHANGELOG 中还能看到细节层面的持续打磨：
-
-- `/get` 方法对重复 Id 去重；
-- `Mailbox/set` 拒绝同级同名邮箱；
-- `Email/set` 用 `invalidPatch` 拒绝过深或冲突的 patch；
-- JMAP 将无效 Sieve 脚本报告为 `invalidSieve`；
-- `MDN/send`、`MDN/parse` 与 capability `urn:ietf:params:jmap:mdn`；
-- `x:MailRule`、`x:CalendarSettings` 等扩展对象。
-
-这些内容说明：现代 JMAP 服务器不只是实现两个 RFC，而是一个围绕统一数据模型持续扩展的生态。
-
-## JMAP 的优势、局限与适用边界
-
-### 优势
-
-- 减少往返，弱网环境下更快；
-- 增量同步精确高效；
-- JSON/Web 原生，前端与自动化工具友好；
-- 邮件、日历、通讯录统一模型；
-- 推送机制完整；
-- capability 扩展清晰。
-
-### 局限
-
-- 客户端生态仍不如 IMAP 广泛；
-- 很多老设备、企业软件只认 POP3/IMAP/EAS/EWS；
-- 大附件与原始 MIME 仍需 blob 与标准格式配合；
-- 服务器端实现复杂，需要同时保留 SMTP/DAV/Exchange 后端；
-- 运维排障工具链不如 IMAP 成熟。
-
-### 现实定位
-
-JMAP 最适合：
-
-- 新建的 Webmail / 移动 App；
-- 自托管现代邮件服务器；
-- 需要统一邮件/日历/通讯录 API 的产品；
-- AI Agent、自动化脚本、集成平台；
-- 弱网、高延迟、高 RTT 场景。
-
-它不必、也不太可能在短期内消灭 IMAP。更现实的架构是共存：UUMail 在一个后端数据模型上同时暴露 IMAP、POP3、JMAP、EWS、EAS 与 DAV。
-
 ## 小结
 
 JMAP 的本质是「把邮箱变成一套现代化 API」：
