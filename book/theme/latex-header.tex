@@ -110,8 +110,11 @@
 
 % ---- 9. Replace pandoc's auto title page with the cover image ----
 \renewcommand{\maketitle}{%
-  \noindent\includegraphics[width=.95\textwidth,height=.95\textheight,keepaspectratio]{cover.png}\par
-  \cleardoublepage
+  \newgeometry{margin=0cm}%
+  \noindent\includegraphics[width=\paperwidth,height=\paperheight]{cover.png}\par%
+  \vspace{-\baselineskip}%
+  \clearpage
+  \restoregeometry%
 }
 % frontmatter without the leading blank page so the cover is page 1
 \renewcommand{\frontmatter}{\pagenumbering{roman}}
