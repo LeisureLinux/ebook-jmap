@@ -273,7 +273,7 @@ Outlook 不只是 MUA，它还是：
 - **邮件归档与可检索性**：mbox、Maildir、IMAP SEARCH、全文搜索；
 - **反垃圾与声誉**：SPF/DKIM/DMARC、DNSBL、灰名单、贝叶斯；
 - **灰名单（Greylisting）**：未知发件人先临时拒收，合法 MTA 会重试，垃圾程序往往不会；
-- ** abuse / postmaster 邮箱**：RFC 要求的标准邮箱角色。
+- **abuse / postmaster 邮箱**：RFC 要求的标准邮箱角色。
 
 这些文化决定了邮件系统的很多「怪规矩」：为什么一定有 `postmaster@`，为什么退信格式那么复杂，为什么主题里不要全大写，为什么营销邮件必须给退订链接。
 

@@ -15,7 +15,7 @@ Apple Mail（macOS 邮件）与 iOS Mail 是地球上最广泛使用的邮件客
 - CalDAV、CardDAV、WebDAV；
 - OAuth 2.0；
 - S/MIME；
-- PACC 自动配置（Apple 生态中的新型自动发现规范）。
+- PACC 自动配置（Apple 参与推动的 IETF 标准草案，一次查询覆盖邮件、日历、通讯录；详见第 6 章）。
 
 ### macOS：从 EWS 到 Graph
 
@@ -107,7 +107,7 @@ Gmail 的「即时推送」并不依赖标准 IMAP IDLE，而是 Google 自有�
 7. **全文搜索与附件预览**：移动端体验；
 8. **TLS 与证书**：公网客户端的硬性要求。
 
-UUMail README 列出的能力几乎正好对应这份清单：SMTP/IMAP/POP3/JMAP、EWS/EAS/MAPI、CalDAV/CardDAV/WebDAV、OIDC/OAuth2/LDAP/Passkey、PACC/autoconfig/autodiscover、全文搜索与 17 语言索引、ACME TLS 等。
+UUMail 列出的能力几乎正好对应这份清单：SMTP/IMAP/POP3/JMAP、EWS/EAS/MAPI、CalDAV/CardDAV/WebDAV、OIDC/OAuth2/LDAP/Passkey、PACC/autoconfig/autodiscover、全文搜索与 17 语言索引、ACME TLS 等。
 
 ## JMAP 在苹果与安卓生态中的位置
 

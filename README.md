@@ -52,7 +52,7 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 第 5 章 | [云端发信与现实世界：Cloudflare、Resend 与国内云](book/src/05-cloud-sending-and-port25.md) | 25 端口封锁、465/587/API relay、SPF/DKIM/DMARC、域名声誉 |
 | 第 6 章 | [自动发现与自动配置：autoconfig / autodiscover / SRV](book/src/06-autoconfig-autodiscover.md) | RFC 6186 SRV、Thunderbird XML、Outlook Autodiscover、UUMail 配置 |
 | 第 7 章 | [JMAP 完整介绍](book/src/07-jmap-complete-guide.md) | Session、capabilities、方法调用、批处理、引用、state/changes、push、WebSocket、blob、邮件数据模型 |
-| 第 8 章 | [相关 RFC 简要指南](book/src/08-rfc-guide.md) | RFC 编号索引、按主题分组、UUMail README 中出现的 RFC 速查 |
+| 第 8 章 | [相关 RFC 简要指南](book/src/08-rfc-guide.md) | RFC 编号索引、按主题分组、UUMail 中出现的 RFC 速查 |
 | 第 9 章 | [企业安全能力版图：JMAP 之外的全栈组件](book/src/09-enterprise-capabilities.md) | SEG（Symantec/Cisco）、EDM（Mailchimp）、邮件列表（Mailman）、DLP、防病毒对接、IRM/RMS 权限管理 |
 | 第 10 章 | [Sieve 邮件过滤语言](book/src/10-sieve-deep-dive.md) | RFC 5228 基础、扩展体系、ManageSieve、JMAP Sieve（RFC 9661） |
 | 第 11 章 | [反垃圾邮件机制深入](book/src/11-antispam-deep-dive.md) | Rspamd 符号/阈值、DNSBL、信誉、灰名单、限流，以及 UUMail/Stalwart 的关系 |

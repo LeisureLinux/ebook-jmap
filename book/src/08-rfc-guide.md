@@ -78,7 +78,7 @@ RFC（Request for Comments）是 IETF 的标准文档系列。编号只是发布
 | RFC 7672 | SMTP DANE | SMTP 的 DANE TLS 规范 |
 | RFC 8460 | SMTP TLS Reporting | TLS-RPT |
 | RFC 8461 | MTA-STS | 强制 TLS 策略 |
-| RFC 9788 | Header Protection | 邮件头保护，可隐藏主题（UUMail README 提及） |
+| RFC 9788 | Header Protection | 邮件头保护，可隐藏主题（UUMail 提及） |
 
 ## JMAP 核心与扩展
 
@@ -96,8 +96,8 @@ RFC（Request for Comments）是 IETF 的标准文档系列。编号只是发布
 | RFC 9661 | JMAP Sieve Scripts | Sieve 脚本管理 |
 | RFC 9670 | JMAP Sharing | 共享数据模型 |
 | RFC 9749 | VAPID for JMAP Push | Web Push 身份验证 |
-| RFC 9936 | S/MIME 后量子 | UUMail README 提及的 S/MIME PQ 支持 |
-| RFC 9980 | OpenPGP 后量子 | UUMail README 提及的 OpenPGP PQ 支持 |
+| RFC 9936 | S/MIME 后量子 | UUMail 提及的 S/MIME PQ 支持 |
+| RFC 9980 | OpenPGP 后量子 | UUMail 提及的 OpenPGP PQ 支持 |
 
 草案（尚未全部成为 RFC）：
 
@@ -131,7 +131,7 @@ RFC（Request for Comments）是 IETF 的标准文档系列。编号只是发布
 | RFC 6186 | Mail SRV | `_imap._tcp`、`_submission._tcp` 等邮件服务发现 |
 | RFC 6570 | URI Template | JMAP Session 中 URL 模板格式 |
 | draft-ietf-mailmaint-autoconfig | Mail Autoconfig | Mozilla 风格 XML 自动配置标准化 |
-| draft-ietf-mailmaint-pacc | PACC | 自动配置规范（UUMail README 提及） |
+| draft-ietf-mailmaint-pacc | PACC | 自动配置规范（UUMail 提及） |
 | Microsoft Autodiscover | 专有规范 | Outlook/Exchange 自动发现，非 IETF RFC |
 
 ## 加密、认证与隐私
@@ -144,11 +144,11 @@ RFC（Request for Comments）是 IETF 的标准文档系列。编号只是发布
 | RFC 5802 / 7677 | SCRAM | 现代挑战响应认证 |
 | RFC 6749 / 6750 | OAuth 2.0 / Bearer | 授权与 token |
 | RFC 7636 | PKCE | 公共客户端授权保护 |
-| RFC 8628 | Device Authorization | 设备授权流程（UUMail README 引用） |
+| RFC 8628 | Device Authorization | 设备授权流程（UUMail 引用） |
 | RFC 9580 | OpenPGP | 新版 OpenPGP 格式 |
 | RFC 8551 | S/MIME 4.0 | S/MIME 消息规范 |
 | RFC 8291 | Web Push Encryption | Web Push 负载加密 |
-| W3C WebAuthn | Passkey | UUMail README 提及的 WebAuthn 无密码登录 |
+| W3C WebAuthn | Passkey | UUMail 提及的 WebAuthn 无密码登录 |
 
 ## 如何持续跟进
 

@@ -72,7 +72,7 @@ MAPI over HTTP（[MS-OXCMAPIHTTP]）用 HTTP 请求承载 MAPI 操作，主要�
 - 认证更容易演进到 OAuth 2.0；
 - 缓存模式（OST）在线同步更可靠。
 
-UUMail README 明确说支持 MAPI over HTTP，并提到“Outlook for Windows 的缓存与在线模式”。这意味着它不是只提供一个 IMAP 后端，而是在尝试替代 Exchange 对经典 Windows Outlook 的后端角色。
+UUMail 明确说支持 MAPI over HTTP，并提到“Outlook for Windows 的缓存与在线模式”。这意味着它不是只提供一个 IMAP 后端，而是在尝试替代 Exchange 对经典 Windows Outlook 的后端角色。
 
 ## EWS：SOAP 时代的 Exchange API
 
@@ -141,7 +141,7 @@ Apple 在 2026 年的支持文档中也说明，macOS Mail/Calendar/Contacts 等
 
 ## Exchange ActiveSync：为手机而生的 WBXML 同步
 
-EAS（Exchange ActiveSync）是微软为移动设备设计的同步协议。UUMail README 提到支持 EAS 14.1 与 16.1。
+EAS（Exchange ActiveSync）是微软为移动设备设计的同步协议。UUMail 提到支持 EAS 14.1 与 16.1。
 
 特点：
 
@@ -194,7 +194,7 @@ Autodiscover 是微软的自动发现服务。目标：用户只输入邮箱地�
 4. DNS SRV：`_autodiscover._tcp.<domain>`，常见目标 443 端口；
 5. 某些客户端还会尝试 HTTP 回退与本地 XML 文件。
 
-服务器响应有 POX（明文 XML）、SOAP 和 JSON v2 等形式。UUMail README 提到支持 Autodiscover，CHANGELOG 提到 POX、SOAP、JSON v2，意味着它可以服务 Outlook 的多种发现路径。
+服务器响应有 POX（明文 XML）、SOAP 和 JSON v2 等形式。UUMail 提到支持 Autodiscover，CHANGELOG 提到 POX、SOAP、JSON v2，意味着它可以服务 Outlook 的多种发现路径。
 
 > 安全提示：Autodiscover 历史上出现过通过 HTTP 回退、CNAME 与 DNS 劫持进行凭据窃取的攻击。客户端应只接受 HTTPS，服务端应避免不安全的重定向。第 6 章会详细展开。
 
@@ -207,7 +207,7 @@ Autodiscover 是微软的自动发现服务。目标：用户只输入邮箱地�
 - NSPI 名称解析；
 - 房间与设备资源账户。
 
-MAPI over HTTP 的 `/mapi/nspi` 端点负责地址簿查询；OAB 可缓存到 Outlook 客户端，离线时仍能搜人。UUMail README 提到“全局地址列表和离线通讯录”，CHANGELOG 还提到 EWS 返回 `PR_ENTRYID`、`PR_ATTR_HIDDEN` 等 Apple Mail 需要的扩展属性。这些都是 Exchange 兼容的完整体验细节。
+MAPI over HTTP 的 `/mapi/nspi` 端点负责地址簿查询；OAB 可缓存到 Outlook 客户端，离线时仍能搜人。UUMail 提到“全局地址列表和离线通讯录”，CHANGELOG 还提到 EWS 返回 `PR_ENTRYID`、`PR_ATTR_HIDDEN` 等 Apple Mail 需要的扩展属性。这些都是 Exchange 兼容的完整体验细节。
 
 ## 共享、委托与权限
 

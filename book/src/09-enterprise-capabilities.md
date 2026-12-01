@@ -148,7 +148,7 @@ Mailman 3 是当前主线版本（Python 3 重写）。开源社区、技术邮�
 | 归档 | 公开/私有归档，线程化 | 一般无归档 |
 | 典型场景 | 开源项目、技术社区 | 商业营销、Newsletter |
 
-UUMail README 提到支持「邮件列表」和别名、子地址、catch-all 地址，但作为通用邮件服务器，它提供的是列表投递基础，而不是 Mailman 那样的订阅/退订/归档全生命周期管理。两者可组合：UUMail 作 MTA，Mailman 作列表管理器。
+UUMail 提到支持「邮件列表」和别名、子地址、catch-all 地址，但作为通用邮件服务器，它提供的是列表投递基础，而不是 Mailman 那样的订阅/退订/归档全生命周期管理。两者可组合：UUMail 作 MTA，Mailman 作列表管理器。
 
 ### 反垃圾与列表卫生
 
@@ -211,7 +211,7 @@ DLP 判定「敏感」的手段从粗到细：
 | API 集成 | 服务器调用 DLP 引擎的 REST API 提交内容并检查 |
 | 服务端插件 | 如 UUMail 的 milter 集成、Sieve 脚本、规则引擎 |
 
-UUMail README 提到「细粒度配置规则、Sieve 脚本、MTA 钩子和 milter 集成实现入站限流与过滤」，以及「信封改写与邮件内容修改」——这些能力可以承载 DLP 的对接点。但对于完整 DLP，仍然需要外部策略引擎与分类器。
+UUMail 提到「细粒度配置规则、Sieve 脚本、MTA 钩子和 milter 集成实现入站限流与过滤」，以及「信封改写与邮件内容修改」——这些能力可以承载 DLP 的对接点。但对于完整 DLP，仍然需要外部策略引擎与分类器。
 
 ## 与防病毒产品对接
 
@@ -241,7 +241,7 @@ UUMail README 提到「细粒度配置规则、Sieve 脚本、MTA 钩子和 milt
 
 ### UUMail 的位置
 
-UUMail README 没有列出内置 ClamAV，但提供了：
+UUMail 没有列出内置 ClamAV，但提供了：
 
 - MTA 钩子与 milter 集成；
 - Sieve 脚本；
@@ -311,7 +311,7 @@ JMAP 本身不定义 IRM/RMS。如果一封邮件是 IRM 保护的：
 - 真正的解密与权限执行发生在支持 RMS 的客户端（Outlook/Office）或加密门户里；
 - JMAP 的 `S/MIME Signature Verification`（RFC 9219）能报告 S/MIME 签名状态，但不是 IRM 的替代品。
 
-UUMail README 列出了 OpenPGP / S/MIME 加密、静态加密、加密网关（为远程收件人加密外发邮件）、邮件头保护（RFC 9788）。这些是**传输与存储加密**，与 IRM 的**持续使用控制**是互补关系，不是同一件事。
+UUMail 列出了 OpenPGP / S/MIME 加密、静态加密、加密网关（为远程收件人加密外发邮件）、邮件头保护（RFC 9788）。这些是**传输与存储加密**，与 IRM 的**持续使用控制**是互补关系，不是同一件事。
 
 ### 其它权限体系
 
@@ -332,11 +332,11 @@ UUMail README 列出了 OpenPGP / S/MIME 加密、静态加密、加密网关（
 | 审计日志 | 谁在什么时候访问/删除了什么 |
 | SIEM/SOAR 联动 | 把邮件安全事件送进 SOC 平台 |
 
-Exchange Online 有 In-Place Hold / eDiscovery；开源侧有 Mailcow、iRedMail 配合归档方案，或专门的归档产品。UUMail README 提到 Prometheus/OpenTelemetry 指标、Webhook 与日志追踪，可与 SIEM 对接，但完整的 eDiscovery 通常仍需专业产品。
+Exchange Online 有 In-Place Hold / eDiscovery；开源侧有 Mailcow、iRedMail 配合归档方案，或专门的归档产品。UUMail 提到 Prometheus/OpenTelemetry 指标、Webhook 与日志追踪，可与 SIEM 对接，但完整的 eDiscovery 通常仍需专业产品。
 
 ## 把能力映射到 UUMail 的现有与缺失
 
-| 能力 | UUMail README 中的现状 | 补齐方式 |
+| 能力 | UUMail 中的现状 | 补齐方式 |
 |---|---|---|
 | 反垃圾 / 反钓鱼 | 内置 DNSBL、Pyzor、贝叶斯、灰名单、信誉 | 可外加商业 SEG |
 | 防病毒 | 无内置 AV 引擎 | Milter / milter 钩子接 ClamAV 或商业 AV |

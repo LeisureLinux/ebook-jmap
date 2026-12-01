@@ -178,13 +178,50 @@ Autodiscover 曾被用于凭据窃取攻击，常见手法：
 - 尽量用 SRV 指向固定主机；
 - 企业客户端可下发策略限制发现域名。
 
-UUMail README 与 CHANGELOG 表明它支持 POX、SOAP、JSON v2 Autodiscover，并供 EWS、MAPI over HTTP、ActiveSync 客户端使用。
+UUMail 与 CHANGELOG 表明它支持 POX、SOAP、JSON v2 Autodiscover，并供 EWS、MAPI over HTTP、ActiveSync 客户端使用。
 
-## Apple 与 PACC
+## Apple 与 PACC：把三家自动配置放在一起看
 
-Apple 生态传统上用配置描述文件（Configuration Profile）批量下发邮箱配置。近年来 Apple 参与推动 PACC（Profile Automatic Configuration for Clients？社区常简称自动配置规范；IETF 草案 `draft-ietf-mailmaint-pacc`）等机制，目标是让客户端通过标准化方式获取账户配置。
+前面已经看过两种自动配置：Mozilla 的 **autoconfig** 用 XML 文件（第 3 节），微软的 **Autodiscover** 用 POX/SOAP/JSON（第 4 节）。Apple 生态传统上用**配置描述文件（Configuration Profile）**由 MDM 批量下发邮箱配置，但近年来 Apple 也参与推动一个开放标准——**PACC**。
 
-UUMail README 明确提到通过 PACC、autoconfig 与 Autodiscover 实现账户发现。这反映出一个趋势：跨生态自动配置正在从「各家私有」逐步向开放规范收敛。
+### PACC 是什么
+
+PACC 全称 **Automatic Configuration of Email, Calendar, and Contact Server Settings**，是 IETF mailmaint 工作组的草案（`draft-ietf-mailmaint-pacc`，2026 年 10 月已到 -04 版）。作者包括 Apple 的 Daniel Eggert、Matt Diephouse 与 Ben Bucksch。它要解决的是同一个老问题：**用户只输入邮箱地址和密码，客户端就能完成全部配置**——但要用一套跨厂商、标准化的方式。
+
+### 与 autoconfig / Autodiscover 的对比
+
+| 维度 | Mozilla autoconfig | Microsoft Autodiscover | PACC |
+|---|---|---|---|
+| 格式 | XML（`config-v1.1.xml`） | POX/SOAP XML、JSON v2 | JSON |
+| 发现方式 | `autoconfig.<domain>` 与 well-known URI | 多个 URL 回退 + DNS SRV | 早期草案用 DNS SRV，最新草案用 well-known URI |
+| 覆盖范围 | 主要 IMAP/POP/SMTP | EWS/MAPI/EAS/OWA 等 | 邮件 + 日历 + 通讯录一次覆盖 |
+| 标准化 | Mozilla 格式，正在 IETF 标准化（`draft-ietf-mailmaint-autoconfig`） | 微软专有规范 | IETF 草案，目标 Proposed Standard |
+| 安全要求 | 建议 SSL/STARTTLS | 强调 HTTPS | **强制 Direct TLS**（隐式 TLS 端口） |
+| OAuth | 可声明 OAuth2 参数 | 支持 Modern Auth | 用 OIDC + 动态客户端注册 |
+
+### 工作原理
+
+1. 客户端从邮箱地址取出域名部分；
+2. 按 RFC 8615 访问 well-known URI：`https://example.com/.well-known/user-agent-configuration.json`（早期草案曾走 DNS SRV 指向一个 JSON 文档）；
+3. 返回一个 JSON 文档，列出服务商元信息与各协议端点，例如：
+
+```json
+{
+  "servers": {
+    "jmap":  { "url": "https://jmap.example.net/session", "authentication": ["OAuth2", "http-basic"] },
+    "imap":  { "url": "imaps://imap.example.net", "authentication": ["OAuth2", "sasl-plain"] },
+    "smtp":  { "url": "submissions://smtp.example.net", "authentication": ["OAuth2", "sasl-plain"] },
+    "caldav":{ "url": "https://sync.example.net/calendar/", "authentication": ["OAuth2", "http-basic"] },
+    "carddav":{ "url": "https://sync.example.net/contacts/", "authentication": ["OAuth2", "http-basic"] }
+  }
+}
+```
+
+4. 客户端按自己支持的协议挑选端点，完成设置。
+
+**关键改进**：一次查询同时拿到邮件、日历、通讯录配置，不再需要像传统方案那样分别猜 JMAP/IMAP/SMTP/CalDAV/CardDAV 的地址；强制隐式 TLS 避免降级；OAuth2 通过 OIDC 与动态客户端注册实现真正免密。这也是第 4 章说 Apple 生态「支持 PACC 自动配置」的含义。
+
+UUMail 同时支持 PACC、Mozilla autoconfig 与 Microsoft Autodiscover 三套机制。这反映出一个趋势：跨生态自动配置正在从「各家私有」逐步向开放规范收敛。
 
 ## JMAP 的发现
 

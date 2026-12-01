@@ -258,7 +258,7 @@ smtp_tls_wrappermode = yes
 - 列表卫生：硬退信、投诉率、无效地址比例；
 - 预热：新域名/新 IP 不能一上来大量发信。
 
-UUMail README 列出的 DMARC/DKIM/SPF/ARC、DANE、MTA-STS、TLS 报告、发件人信誉、灰名单等能力，正是为了在同一台服务器上覆盖这些环节。
+UUMail 列出的 DMARC/DKIM/SPF/ARC、DANE、MTA-STS、TLS 报告、发件人信誉、灰名单等能力，正是为了在同一台服务器上覆盖这些环节。
 
 ## 端口选择速查
 

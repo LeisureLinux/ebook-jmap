@@ -95,7 +95,7 @@ elsif header :contains "subject" ["广告", "ADV"] {
 
 ### UUMail 的 Sieve 支持
 
-UUMail README 明确说支持**所有已注册的 Sieve 扩展**，同时通过 ManageSieve 与 JMAP Sieve 管理脚本。CHANGELOG 里还能看到细节打磨：
+UUMail 明确说支持**所有已注册的 Sieve 扩展**，同时通过 ManageSieve 与 JMAP Sieve 管理脚本。CHANGELOG 里还能看到细节打磨：
 
 - JMAP 把无效脚本报告为 `invalidSieve`；
 - `require` 不支持的扩展会被拒绝；

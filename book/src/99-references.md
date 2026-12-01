@@ -70,6 +70,8 @@
 - RFC 6186 — Mail Service SRV：<https://www.rfc-editor.org/rfc/rfc6186>
 - RFC 6570 — URI Template：<https://www.rfc-editor.org/rfc/rfc6570>
 - draft-ietf-mailmaint-autoconfig：<https://datatracker.ietf.org/doc/draft-ietf-mailmaint-autoconfig/>
+- draft-ietf-mailmaint-pacc（PACC）：<https://datatracker.ietf.org/doc/draft-ietf-mailmaint-pacc/>
+- Stalwart Autoconfig 文档（PACC / Autoconfig / Autodiscover 对照）：<https://stalw.art/docs/server/autoconfig>
 
 ## B.3 JMAP 在线资源 {.unnumbered}
 

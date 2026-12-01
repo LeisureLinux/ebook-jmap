@@ -117,7 +117,7 @@ C: QUIT
 - `SASL`（RFC 5034）：更通用的认证框架；
 - `CAPA`（RFC 2449）：能力查询。
 
-UUMail README 明确列出 POP3 支持 STLS、SASL 与其它扩展。这说明它面向的不只是「最简 POP3」，而是现代客户端可能需要的完整能力集。
+UUMail 明确列出 POP3 支持 STLS、SASL 与其它扩展。这说明它面向的不只是「最简 POP3」，而是现代客户端可能需要的完整能力集。
 
 ### POP3 的历史价值与局限
 
@@ -188,7 +188,7 @@ IMAP 的灵活性来自扩展，但复杂性也来自扩展：
 - `COMPRESS=DEFLATE`：压缩；
 - `LIST-EXTENDED`、`SPECIAL-USE`：邮箱列表与特殊用途。
 
-客户端与服务端必须同时支持某个扩展，才能真正受益。UUMail README 宣称支持 IMAP4rev2/IMAP4rev1 以及大量扩展，意义就在这里。
+客户端与服务端必须同时支持某个扩展，才能真正受益。UUMail 宣称支持 IMAP4rev2/IMAP4rev1 以及大量扩展，意义就在这里。
 
 ### 为什么 IMAP 在移动端吃力
 
@@ -236,7 +236,7 @@ C: EHLO client.example   ← 必须重新 EHLO，因为扩展集可能变化
 - SMTP TLS 强制策略（MTA-STS `enforce` 模式）；
 - 客户端侧强制 STARTTLS 与证书校验。
 
-UUMail README 提到 DANE、MTA-STS 和 SMTP TLS 报告，说明它把传输安全放在 SMTP 层统一处理。
+UUMail 提到 DANE、MTA-STS 和 SMTP TLS 报告，说明它把传输安全放在 SMTP 层统一处理。
 
 ## MIME：邮件里为什么能有附件和 HTML
 
@@ -350,7 +350,7 @@ SMTP/IMAP/POP3 都需要认证。常见机制：
 | XOAUTH2 / OAUTHBEARER | OAuth 2.0 bearer token |
 | SCRAM-SHA-256 | 现代挑战响应机制 |
 
-现代趋势是把密码收拢到 IdP（OIDC/OAuth 2.0），邮件客户端只拿 token。UUMail README 列出了 OIDC、OAuth 2.0（授权码与设备授权）、LDAP、SQL、内置认证、2FA-TOTP、Passkey 与应用专用密码。这是典型的现代认证矩阵。
+现代趋势是把密码收拢到 IdP（OIDC/OAuth 2.0），邮件客户端只拿 token。UUMail 列出了 OIDC、OAuth 2.0（授权码与设备授权）、LDAP、SQL、内置认证、2FA-TOTP、Passkey 与应用专用密码。这是典型的现代认证矩阵。
 
 ## 身份校验：SPF/DKIM/DMARC/ARC
 
@@ -401,7 +401,7 @@ SMTP/IMAP/POP3 都需要认证。常见机制：
 | DMARC | 信封与署名必须同属一个域名 | `From:` 与 SPF/DKIM 对齐 | 署名和证据对得上吗？ |
 | ARC | 中转接力签名 | 转发链 | 转发导致的校验失败是可信的吗？ |
 
-UUMail README 还提到 DKIMv2（含后量子签名）等前沿能力。这提醒我们：邮件协议仍在演进，不是「古老而冻结」的技术。
+UUMail 还提到 DKIMv2（含后量子签名）等前沿能力。这提醒我们：邮件协议仍在演进，不是「古老而冻结」的技术。
 
 ## 对比总结：传统协议与 JMAP 的出发点
 

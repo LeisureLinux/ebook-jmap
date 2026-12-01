@@ -595,7 +595,7 @@ WebSocket 绑定的好处：
 - 减少 HTTP 连接开销；
 - 可在连接上推送 state 事件。
 
-UUMail README 明确列出 WebSocket（RFC 8887）支持。
+UUMail 明确列出 WebSocket（RFC 8887）支持。
 
 ### PushSubscription
 
@@ -659,11 +659,11 @@ RFC 9425 定义 `Quota` 对象，让客户端读取账户、邮箱或域的存�
 
 RFC 9610 定义 JMAP Contacts 数据模型，使用 JSContact（RFC 9553）作为卡片格式。JSContact 是 JSON 结构，目标是成为比 vCard 更无歧义、可扩展的通讯录数据模型。
 
-UUMail README 列出“通讯录 JMAP（RFC 9610）”，同时也支持 CardDAV（RFC 6352）。这意味着同一份联系人数据可以通过 JMAP 或 CardDAV 访问。
+UUMail 列出“通讯录 JMAP（RFC 9610）”，同时也支持 CardDAV（RFC 6352）。这意味着同一份联系人数据可以通过 JMAP 或 CardDAV 访问。
 
 ## 日历 JMAP（草案）与 CalDAV
 
-JMAP Calendars 目前仍是 IETF 草案（如 `draft-ietf-jmap-calendars-32`），但 UUMail README 已列出实现。它定义：
+JMAP Calendars 目前仍是 IETF 草案（如 `draft-ietf-jmap-calendars-32`），但 UUMail 已列出实现。它定义：
 
 - Calendar；
 - CalendarEvent；
@@ -671,6 +671,31 @@ JMAP Calendars 目前仍是 IETF 草案（如 `draft-ietf-jmap-calendars-32`）�
 - 与 CalDAV 数据互操作。
 
 CalDAV（RFC 4791）与日程扩展（RFC 6638）仍是主流标准。JMAP 日历的价值在于统一 API 与 push/增量同步。
+
+## 为什么还有 WebDAV：文件存储与权限
+
+邮件、日历、通讯录都有了 JSON 时代的协议，为什么还需要一个基于 XML 的老协议 **WebDAV（RFC 4918）**？因为有一类需求 JMAP 核心规范没有覆盖：**把文件当作可共享、可锁定、可设置权限的远程资源**。
+
+WebDAV 是 HTTP 的扩展，把 HTTP 从「读/写网页」变成「远程文件系统」：
+
+- `PROPFIND`：查询资源属性（作者、大小、修改时间）；
+- `GET` / `PUT`：下载/上传文件；
+- `MKCOL`：创建集合（目录）；
+- `COPY` / `MOVE`：复制/移动；
+- `LOCK` / `UNLOCK`：深度 0/无限锁定，防止多人同时编辑冲突；
+- `REPORT`：批量查询。
+
+**与 CalDAV / CardDAV 的关系**：CalDAV（RFC 4791）与 CardDAV（RFC 6352）本身就是 WebDAV 的扩展——它们用 WebDAV 的资源模型存 `.ics` 日历和 `.vcf` 联系人。所以一台服务器同时支持 WebDAV/CalDAV/CardDAV，可以共用一套资源与权限基础设施。这也是 UUMail 把它们放在同一个进程里的原因。
+
+**安全如何保障**：
+
+- **传输**：WebDAV 必须跑在 HTTPS 上（Basic 认证在明文下等于裸奔）；
+- **认证**：复用 OAuth 2.0 / OIDC、LDAP 或内置账户体系，不再依赖 HTTP Basic 明文密码；
+- **授权**：**WebDAV ACL（RFC 3744）** 定义细粒度权限——谁可以读、写、锁定、创建子资源、管理权限；私有资源用 principal（用户/组）与 ACE（访问控制项）表达；
+- **锁机制**：`LOCK` 防止并发写冲突，服务端管理锁令牌；
+- **与邮箱权限统一**：UUMail 里 WebDAV 资源与 JMAP 共享（RFC 9670）共享同一套 ACL，避免「邮箱权限一套、文件权限另一套」的割裂。
+
+**与 JMAP 文件扩展的关系**：JMAP 有 `draft-ietf-jmap-filenode` 草案（UUMail 也列出支持），用统一 JSON 模型表达文件节点；但目前成熟度和客户端支持都不如 WebDAV。现实做法是两者共存：老客户端（macOS Finder、Windows 网络文件夹、DAV 客户端）走 WebDAV，新客户端走 JMAP 文件模型。
 
 ## Sieve 脚本（RFC 9661）
 
@@ -689,7 +714,7 @@ UUMail 同时支持 ManageSieve（RFC 5804）与 JMAP Sieve（RFC 9661），还�
 - **RFC 9007（MDN with JMAP）**：`MDN/send` 与 `MDN/parse`，处理已读回执；
 - **RFC 9219（S/MIME Signature Verification）**：服务器返回 S/MIME 签名验证状态；
 - **RFC 9661**：Sieve 管理；
-- **RFC 9219 / 9936 / 9980**：S/MIME 与 OpenPGP 的后量子相关扩展（UUMail README 提及）。
+- **RFC 9219 / 9936 / 9980**：S/MIME 与 OpenPGP 的后量子相关扩展（UUMail 提及）。
 
 ## Stalwart：从开源项目到 UUMail
 
@@ -724,11 +749,11 @@ JMAP 要落地，必须有服务端实现。除了 Fastmail 自己使用的 Cyru
 - 增强：内置简体中文 WebUI（676 条文案），移除 Docker 部署，改为单二进制 + 一键安装脚本；
 - 结果：保留全协议支持、反垃圾、加密、搜索、Web 管理等社区版能力，同时新增 Exchange 协议族支持。
 
-UUMail README 里那些 JMAP 能力（RFC 8621/9661、WebSocket、Blob、Quota、Contacts、Sieve、Sharing）都是从 Stalwart 社区版继承而来。理解这条血缘，就能理解为什么 UUMail 的协议覆盖面这么广、又为什么它没有 license key 与 AI 垃圾过滤等企业功能——那是有意移除的。
+UUMail 里那些 JMAP 能力（RFC 8621/9661、WebSocket、Blob、Quota、Contacts、Sieve、Sharing）都是从 Stalwart 社区版继承而来。理解这条血缘，就能理解为什么 UUMail 的协议覆盖面这么广、又为什么它没有 license key 与 AI 垃圾过滤等企业功能——那是有意移除的。
 
 ## UUMail 中的 JMAP 实现全景
 
-根据 UUMail README，其 JMAP 支持包括：
+根据 UUMail，其 JMAP 支持包括：
 
 - 邮件 JMAP（RFC 8621）；
 - Sieve 脚本 JMAP（RFC 9661）；
