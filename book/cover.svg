@@ -114,6 +114,4 @@
   <!-- 底部：作者与标识 -->
   <text x="600" y="1400" text-anchor="middle" font-family="Noto Serif CJK SC, serif"
         font-size="44" fill="#ffffff" opacity="0.92">LeisureLinux</text>
-  <text x="600" y="1470" text-anchor="middle" font-family="monospace"
-        font-size="26" fill="#9fdcea" opacity="0.75">ebook-jmap · 免费开源电子书</text>
 </svg>
