@@ -120,4 +120,9 @@
 \renewcommand{\frontmatter}{\pagenumbering{roman}}
 % Keep cover/TOC pages completely free of headers and page numbers.
 \let\oldtableofcontents\tableofcontents
-\renewcommand{\tableofcontents}{\oldtableofcontents\pagestyle{empty}}
+\renewcommand{\tableofcontents}{%
+  \pagestyle{empty}%   % no footer on any TOC page
+  \oldtableofcontents%
+  \thispagestyle{empty}%
+  \pagestyle{empty}%
+}

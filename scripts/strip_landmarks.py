@@ -13,7 +13,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-EPUB_PATH = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/JMAP邮件协议介绍（v1.0.7).epub")
+EPUB_PATH = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/JMAP邮件协议介绍（v1.0.8).epub")
 TMP_PATH = EPUB_PATH.with_suffix(EPUB_PATH.suffix + ".tmp")
 
 LANDMARKS_NAV_RE = re.compile(
