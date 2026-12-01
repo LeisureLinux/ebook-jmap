@@ -149,7 +149,7 @@ jobs:
       - name: Prepare GitHub Pages site
         run: |
           mkdir -p site
-          cp dist/JMAP邮件协议介绍（v0.7.1).pdf "site/JMAP邮件协议介绍（v0.7.1).pdf"
+          cp "dist/JMAP邮件协议介绍（v0.7.1).pdf" "site/JMAP邮件协议介绍（v0.7.1).pdf"
           cp dist/jmap.epub site/jmap.epub
           cp dist/jmap.html site/jmap.html
           cp book/theme/landing.html site/index.html
@@ -174,7 +174,7 @@ jobs:
         with:
           name: jmap-${{ github.ref_name }}
           path: |
-            dist/JMAP邮件协议介绍（v0.7.1).pdf
+            dist/JMAP*.pdf
             dist/jmap.epub
           retention-days: 30
 
@@ -186,5 +186,5 @@ jobs:
           name: ${{ github.ref_name }}
           generate_release_notes: true
           files: |
-            dist/JMAP邮件协议介绍（v0.7.1).pdf
+            dist/JMAP*.pdf
             dist/jmap.epub
