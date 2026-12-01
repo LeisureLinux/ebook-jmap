@@ -76,11 +76,16 @@
 \setcounter{secnumdepth}{3}  % but number subsections in the body
 
 % ---- 5. Headers/footers ----
+% No header/footer for cover and front matter; fancy starts at \mainmatter.
 \usepackage{fancyhdr}
-\pagestyle{fancy}
+\pagestyle{empty}
 \fancyhf{}
 \fancyhead[LE]{\thepage\quad\textit{\leftmark}}
 \fancyhead[RO]{\textit{\rightmark}\quad\thepage}
+\let\oldmainmatter\mainmatter
+\renewcommand{\mainmatter}{\oldmainmatter\pagestyle{fancy}}
+% No blank pages between chapters/cover/TOC.
+\renewcommand{\cleardoublepage}{\clearpage}
 \renewcommand{\chaptermark}[1]{\markboth{第 \thechapter 章\quad #1}{}}
 \renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
 
@@ -110,3 +115,6 @@
 }
 % frontmatter without the leading blank page so the cover is page 1
 \renewcommand{\frontmatter}{\pagenumbering{roman}}
+% Keep cover/TOC pages completely free of headers and page numbers.
+\let\oldtableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{\oldtableofcontents\pagestyle{empty}}
