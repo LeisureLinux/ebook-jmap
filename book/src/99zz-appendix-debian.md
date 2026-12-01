@@ -1,5 +1,10 @@
 # 附录 D：Debian 邮件软件包名录（按功能分类） {.unnumbered}
 
+```{=latex}
+\markboth{附录 D：Debian 邮件软件包名录（按功能分类）}{附录 D：Debian 邮件软件包名录（按功能分类）}
+\renewcommand{\sectionmark}[1]{\markright{附录 D：Debian 邮件软件包名录（按功能分类）}}
+```
+
 > 本附录整理自 Debian 13 的 `apt list '~smail'` 输出（375 个去重包名），按邮件功能分类，并标注**近 5 年是否仍有更新**。判断依据是 Debian stable 中的版本号与上游发布节奏：版本号带 2021–2026 年份、或主版本明显较新的，视为活跃；上游多年未发新版但仍在发行版中维护的，单独标注「上游停滞」。这里列的是**类别代表**，不是 375 个包的逐条流水账。
 
 ## D.1 MTA：邮件传输代理 {.unnumbered}
@@ -169,6 +174,11 @@
 | `c-sig` / `t-prot` / `fullquottel` | 签名与引用清理 |
 
 # 跋 {.unnumbered}
+
+```{=latex}
+\markboth{跋}{跋}
+\renewcommand{\sectionmark}[1]{\markright{跋}}
+```
 
 35 年的职业生涯，走到尽头是做自媒体，希望能得到你的关注和一键三连：
 

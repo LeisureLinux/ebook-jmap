@@ -60,7 +60,7 @@ jobs:
             --include-in-header=theme/latex-header.tex \
             --toc --toc-depth=2 \
             --from=markdown+smart+footnotes+raw_attribute \
-            --resource-path=src \
+            --resource-path=src:. \
             -V documentclass=book \
             -V papersize=a4 \
             src/00-preface.md \
@@ -79,7 +79,7 @@ jobs:
             src/99-references.md \
             src/99z-*.md \
             src/99zz-*.md \
-            -o "../dist/JMAP邮件协议介绍（v1.0.1).pdf"
+            -o "../dist/JMAP邮件协议介绍（v1.0.6).pdf"
 
       - name: Build ePub
         run: |
@@ -110,7 +110,7 @@ jobs:
             src/99-references.md \
             src/99z-*.md \
             src/99zz-*.md \
-            -o "../dist/JMAP邮件协议介绍（v1.0.1).epub"
+            -o "../dist/JMAP邮件协议介绍（v1.0.6).epub"
 
       - name: Strip ePub landmarks nav (post-processing)
         run: python3 scripts/strip_landmarks.py
@@ -149,8 +149,8 @@ jobs:
       - name: Prepare GitHub Pages site
         run: |
           mkdir -p site
-          cp "dist/JMAP邮件协议介绍（v1.0.1).pdf" "site/JMAP邮件协议介绍（v1.0.1).pdf"
-          cp "dist/JMAP邮件协议介绍（v1.0.1).epub" "site/JMAP邮件协议介绍（v1.0.1).epub"
+          cp "dist/JMAP邮件协议介绍（v1.0.6).pdf" "site/JMAP邮件协议介绍（v1.0.6).pdf"
+          cp "dist/JMAP邮件协议介绍（v1.0.6).epub" "site/JMAP邮件协议介绍（v1.0.6).epub"
           cp dist/jmap.html site/jmap.html
           cp book/theme/landing.html site/index.html
           cp book/theme/robots.txt  site/robots.txt

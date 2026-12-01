@@ -1,5 +1,10 @@
 # 附录 B：参考材料 {.unnumbered}
 
+```{=latex}
+\markboth{附录 B：参考材料}{附录 B：参考材料}
+\renewcommand{\sectionmark}[1]{\markright{附录 B：参考材料}}
+```
+
 > 本附录列出本书写作时使用与推荐的材料。链接以官方规范与项目文档为主，按主题分组。
 
 ## B.1 项目与背景 {.unnumbered}
