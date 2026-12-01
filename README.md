@@ -13,8 +13,8 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 格式 | 入口 |
 |---|---|
 | 🌐 HTML 在线版 | <https://leisurelinux.github.io/ebook-jmap/> |
-| 📄 PDF | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v1.0.9).pdf) |
-| 📱 ePub | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v1.0.9).epub) |
+| 📄 PDF | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v1.0.10).pdf) |
+| 📱 ePub | [Releases](../../releases) 或 [直接下载](https://leisurelinux.github.io/ebook-jmap/JMAP%E9%82%AE%E4%BB%B6%E5%8D%8F%E8%AE%AE%E4%BB%8B%E7%BB%8D%EF%BC%88v1.0.10).epub) |
 
 ---
 
@@ -57,9 +57,9 @@ by [LeisureLinux](https://github.com/LeisureLinux) · MIT License
 | 第 10 章 | [Sieve 邮件过滤语言](book/src/10-sieve-deep-dive.md) | RFC 5228 基础、扩展体系、ManageSieve、JMAP Sieve（RFC 9661） |
 | 第 11 章 | [反垃圾邮件机制深入](book/src/11-antispam-deep-dive.md) | Rspamd 符号/阈值、DNSBL、信誉、灰名单、限流，以及 UUMail/Stalwart 的关系 |
 | 附录 A | [缩略词汇总](book/src/98-abbreviations.md) | 200+ 术语速查 |
+| 附录 B | [参考材料](book/src/99-references.md) | RFC、官方规范、项目文档与延伸阅读 |
 | 附录 C | [邮件产品名录](book/src/99z-appendix-c-product-catalog.md) | MUA/MTA/MSA/MDA/Antivirus/Antispam/Milter 分类 |
 | 附录 D | [Debian 邮件软件包名录](book/src/99zz-appendix-debian.md) | 按功能分类的 apt 包，含 Exim4 与近 5 年活跃度标注 |
-| 附录 B | [参考材料](book/src/99-references.md) | RFC、官方规范、项目文档与延伸阅读 |
 
 ---
 
@@ -111,11 +111,11 @@ rsvg-convert -w 1200 -h 1600 cover.svg -o cover.png
 pandoc --pdf-engine=xelatex --metadata-file=metadata.yml \
   --include-in-header=theme/latex-header.tex \
   --toc --toc-depth=3 --number-sections --from=markdown+smart+footnotes+raw_attribute \
-  --resource-path=src:. src/*.md -o "../JMAP邮件协议介绍（v1.0.9).pdf"
+  --resource-path=src:. src/*.md -o "../JMAP邮件协议介绍（v1.0.10).pdf"
 
 pandoc --to=epub3 --metadata-file=metadata.yml --css=theme/epub.css \
   --toc --toc-depth=3 --number-sections --from=markdown+smart+footnotes+raw_attribute \
-  --resource-path=src --epub-cover-image=cover.png src/*.md -o "../JMAP邮件协议介绍（v1.0.9).epub"
+  --resource-path=src --epub-cover-image=cover.png src/*.md -o "../JMAP邮件协议介绍（v1.0.10).epub"
 
 pandoc --to=html5 --standalone --metadata-file=metadata.yml \
   --toc --toc-depth=3 --number-sections --from=markdown+smart+footnotes+raw_attribute \

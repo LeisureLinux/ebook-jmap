@@ -79,7 +79,7 @@ jobs:
             src/99-references.md \
             src/99z-*.md \
             src/99zz-*.md \
-            -o "../dist/JMAP邮件协议介绍（v1.0.9).pdf"
+            -o "../dist/JMAP邮件协议介绍（v1.0.10).pdf"
 
       - name: Build ePub
         run: |
@@ -110,7 +110,7 @@ jobs:
             src/99-references.md \
             src/99z-*.md \
             src/99zz-*.md \
-            -o "../dist/JMAP邮件协议介绍（v1.0.9).epub"
+            -o "../dist/JMAP邮件协议介绍（v1.0.10).epub"
 
       - name: Strip ePub landmarks nav (post-processing)
         run: python3 scripts/strip_landmarks.py
@@ -149,8 +149,8 @@ jobs:
       - name: Prepare GitHub Pages site
         run: |
           mkdir -p site
-          cp "dist/JMAP邮件协议介绍（v1.0.9).pdf" "site/JMAP邮件协议介绍（v1.0.9).pdf"
-          cp "dist/JMAP邮件协议介绍（v1.0.9).epub" "site/JMAP邮件协议介绍（v1.0.9).epub"
+          cp "dist/JMAP邮件协议介绍（v1.0.10).pdf" "site/JMAP邮件协议介绍（v1.0.10).pdf"
+          cp "dist/JMAP邮件协议介绍（v1.0.10).epub" "site/JMAP邮件协议介绍（v1.0.10).epub"
           cp dist/jmap.html site/jmap.html
           cp book/theme/landing.html site/index.html
           cp book/theme/robots.txt  site/robots.txt
