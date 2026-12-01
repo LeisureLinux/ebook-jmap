@@ -79,7 +79,7 @@ jobs:
             src/99-references.md \
             src/99z-*.md \
             src/99zz-*.md \
-            -o "../dist/JMAP邮件协议介绍（v0.7.1).pdf"
+            -o "../dist/JMAP邮件协议介绍（v0.7.3).pdf"
 
       - name: Build ePub
         run: |
@@ -110,7 +110,7 @@ jobs:
             src/99-references.md \
             src/99z-*.md \
             src/99zz-*.md \
-            -o ../dist/jmap.epub
+            -o "../dist/JMAP邮件协议介绍（v0.7.3).epub"
 
       - name: Strip ePub landmarks nav (post-processing)
         run: python3 scripts/strip_landmarks.py
@@ -149,8 +149,8 @@ jobs:
       - name: Prepare GitHub Pages site
         run: |
           mkdir -p site
-          cp "dist/JMAP邮件协议介绍（v0.7.1).pdf" "site/JMAP邮件协议介绍（v0.7.1).pdf"
-          cp dist/jmap.epub site/jmap.epub
+          cp "dist/JMAP邮件协议介绍（v0.7.3).pdf" "site/JMAP邮件协议介绍（v0.7.3).pdf"
+          cp "dist/JMAP邮件协议介绍（v0.7.3).epub" "site/JMAP邮件协议介绍（v0.7.3).epub"
           cp dist/jmap.html site/jmap.html
           cp book/theme/landing.html site/index.html
           cp book/theme/robots.txt  site/robots.txt
@@ -175,7 +175,7 @@ jobs:
           name: jmap-${{ github.ref_name }}
           path: |
             dist/JMAP*.pdf
-            dist/jmap.epub
+            dist/JMAP*.epub
           retention-days: 30
 
       - name: Attach to GitHub Release (on tags only)
@@ -187,4 +187,4 @@ jobs:
           generate_release_notes: true
           files: |
             dist/JMAP*.pdf
-            dist/jmap.epub
+            dist/JMAP*.epub
